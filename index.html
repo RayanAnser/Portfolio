@@ -699,7 +699,7 @@ melio(d){
  r.addEventListener('input',set);
  let an=0;$$('[data-go]',d).forEach(b=>b.onclick=()=>{cancelAnimationFrame(an);const to=+b.dataset.go,from=+r.value,t0=performance.now(),T=calm?1:450;(function step(t){const k=Math.min(1,(t-t0)/T),e=1-Math.pow(1-k,3);r.value=from+(to-from)*e;set();if(k<1)an=requestAnimationFrame(step)})(t0)});
  const t=setInterval(()=>{const on=!v.muted&&!v.paused;eq.forEach((e,i)=>e.style.height=on?(10+Math.abs(Math.sin(v.currentTime*5+i*.6))*80*v.volume*(.5+Math.random()*.5))+'%':'6%')},120);
- $$('[data-v]',d).forEach(b=>b.onclick=()=>{$$('[data-v]',d).forEach(x=>x.setAttribute('aria-pressed',x===b));const i=+b.dataset.v+1;v.poster=`assets/melio-${i}.jpg`;v.src=`assets/melio-${i}.mp4`;heard=false;set()});
+ $$('[data-v]',d).forEach(b=>b.onclick=()=>{$$('[data-v]',d).forEach(x=>x.setAttribute('aria-pressed',x===b));const i=+b.dataset.v+1;v.poster=`assets/melio-${i}.jpg`;v.src=`assets/melio-${i}.mp4`;heard=false;cancelAnimationFrame(an);r.value=0;set()});
  let vio=null;if('IntersectionObserver' in window){vio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!seen){seen=true;v.currentTime=0}v.play().catch(()=>{})}else v.pause()}),{threshold:.55});vio.observe(w)}else{seen=true;v.play().catch(()=>{})}
  stops.push(()=>{clearInterval(t);v.pause();if(vio)vio.disconnect()});
  return 'Essayer : la même vidéo, sans puis avec sa musique'},
