@@ -576,7 +576,7 @@ header nav .nv a{padding:8px 14px;border-radius:99px;line-height:1;color:#444;tr
 header nav .nv a:hover{color:var(--ink);background:rgba(255,255,255,.9)}
 header nav .nv a.on{background:var(--ink);color:#fff}
 @media(max-width:520px){header{padding-inline:8px}header nav{gap:8px;padding-left:10px!important}header .me{font-size:0;gap:0}.mk{grid-template-columns:8px 8px}.mk i{width:8px;height:8px}header nav .nv a{padding:8px 10px;font-size:13px}}
-.sw-st{list-style:none;padding:0;margin:0 0 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;counter-reset:sw}
+.sw-st{list-style:none;padding:0;margin:0 0 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;counter-reset:sw}
 .sw-st li{counter-increment:sw;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;color:var(--mute);transition:border-color .25s,color .25s,background .25s}
 .sw-st li:before{content:counter(sw);grid-row:1/3;width:24px;height:24px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;font-size:12px;font-weight:500}
 .sw-st b{font-weight:500;font-size:15px}.sw-st span{grid-column:2;font-size:13.5px;line-height:1.4}
@@ -584,6 +584,17 @@ header nav .nv a.on{background:var(--ink);color:#fff}
 .sw-st li.on:before{background:var(--ink);color:#fff;border-color:var(--ink)}
 .sw-st li.ok:before{content:"✓";background:var(--melio);border-color:var(--melio);color:#000}
 @media(max-width:640px){.sw-st{grid-template-columns:minmax(0,1fr);gap:6px}.sw-st li{padding:9px 12px}}
+/* v30 : barre en verre (liquid glass) */
+header{z-index:60}
+header nav{background:linear-gradient(180deg,rgba(255,255,255,.74),rgba(255,255,255,.52));-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.55),inset 0 -8px 14px -10px rgba(6,20,26,.14),0 0 0 .5px rgba(6,20,26,.16),0 14px 34px -14px rgba(6,20,26,.34),0 2px 6px -2px rgba(6,20,26,.12);position:relative;isolation:isolate}
+header nav:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:radial-gradient(120% 90% at 12% -30%,rgba(255,255,255,.9),transparent 55%),radial-gradient(90% 80% at 92% 130%,rgba(137,214,232,.22),transparent 60%),radial-gradient(70% 80% at 60% 140%,rgba(168,85,247,.12),transparent 60%)}
+.nv{position:relative;background:rgba(6,20,26,.055);box-shadow:inset 0 1px 2px rgba(6,20,26,.10),inset 0 -1px 0 rgba(255,255,255,.7)}
+.nv .gl{position:absolute;left:0;top:3px;bottom:3px;width:0;opacity:0;border-radius:99px;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(255,255,255,.72));box-shadow:inset 0 1px 0 #fff,inset 0 -6px 10px -8px rgba(6,20,26,.18),0 0 0 .5px rgba(6,20,26,.14),0 6px 14px -6px rgba(6,20,26,.35);transition:translate .45s cubic-bezier(.3,1.35,.5,1),width .45s cubic-bezier(.3,1.35,.5,1),opacity .2s}
+header nav .nv a{position:relative;z-index:1}
+header nav .nv a.on{background:none;color:var(--ink);font-weight:500}
+header nav .nv a:hover{background:none;color:var(--ink)}
+@media(prefers-reduced-transparency:reduce){header nav{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}header nav:before{display:none}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){header nav{background:rgba(255,255,255,.94)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;translate:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -592,7 +603,7 @@ header nav .nv a.on{background:var(--ink);color:#fff}
 <header>
   <nav aria-label="Principale">
     <a class="me" href="#accueil" aria-label="Rayan Anser, retour à l'accueil"><span class="mk" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Rayan Anser</a>
-    <span class="nv"><a href="#accueil" data-n="accueil">Accueil</a><a href="#experiences" data-n="experiences">Expériences</a><a href="#projets" data-n="projets">Projets</a><a href="#contact" data-n="contact">Contact</a></span>
+    <span class="nv"><i class="gl" aria-hidden="true"></i><a href="#accueil" data-n="accueil">Accueil</a><a href="#experiences" data-n="experiences">Expériences</a><a href="#projets" data-n="projets">Projets</a><a href="#contact" data-n="contact">Contact</a></span>
   </nav>
 </header>
 <div class="ruler" aria-hidden="true"><i id="rI"></i></div>
@@ -736,7 +747,7 @@ addEventListener('scroll',onScroll,{passive:true});
 const DEMO={
 melio(d){
  const V=[['Mode','épurée, dansante'],['Basket','urbaine, tendue'],['Fitness','percutante, publicitaire']];
- d.innerHTML=`<ol class="sw-st" id="swT"><li class="on"><b>Regardez</b><span>quelques secondes de la vidéo, sans le son.</span></li><li><b>Glissez la barre</b><span>vers la droite et écoutez la musique entrer. Pensez à monter le son.</span></li><li><b>Comparez</b><span>en revenant à gauche, puis essayez une autre vidéo.</span></li></ol>
+ d.innerHTML=`<ol class="sw-st" id="swT"><li class="on"><b>Regardez</b><span>quelques secondes de la vidéo, sans le son.</span></li><li><b>Glissez la barre</b><span>vers la droite et écoutez la musique entrer. Pensez à monter le son.</span></li></ol>
  <div class="swp" id="swp" data-z="1" style="--x:0%"><video playsinline muted loop preload="metadata" poster="assets/melio-1.jpg" src="assets/melio-1.mp4"></video>
   <div class="sw-off" aria-hidden="true"></div><button type="button" class="sw-l a" data-go="100">Avec Melio</button><button type="button" class="sw-l b" data-go="0">Sans musique</button>
   <div class="sw-h" aria-hidden="true"><i>♪</i></div>
@@ -749,7 +760,7 @@ melio(d){
  let seen=false,heard=false,full=false;
  function set(){const x=+r.value;w.style.setProperty('--x',x+'%');w.dataset.z=x===0?'1':'0';v.volume=Math.max(0,Math.min(1,(x-25)/50));v.muted=x<25;
   if(x>=25&&!heard){heard=true;v.currentTime=0}
-  {const k=!heard?0:(x>=25&&!full?1:2);if(x>=95)full=true;$$('#swT li',d).forEach((l,i)=>{l.classList.toggle('on',i===(full&&x<95?2:k));l.classList.toggle('ok',i<(full&&x<95?2:k))})}
+  {if(x>=95)full=true;const k=heard?1:0;$$('#swT li',d).forEach((l,i)=>{l.classList.toggle('on',i===k&&!(i===1&&full));l.classList.toggle('ok',i<k||(i===1&&full))})}
   S.textContent=x<25?(x===0?'Son coupé':'Encore un peu…'):'Musique à '+Math.round(v.volume*100)+' %';if(v.paused&&seen)v.play().catch(()=>{})}
  r.addEventListener('input',set);
  let an=0;$$('[data-go]',d).forEach(b=>b.onclick=()=>{cancelAnimationFrame(an);const to=+b.dataset.go,from=+r.value,t0=performance.now(),T=calm?1:450;(function step(t){const k=Math.min(1,(t-t0)/T),e=1-Math.pow(1-k,3);r.value=from+(to-from)*e;set();if(k<1)an=requestAnimationFrame(step)})(t0)});
@@ -829,7 +840,7 @@ $$('a[href="#contact"]').forEach(l=>l.addEventListener('click',e=>{e.preventDefa
 (function(){const L=$$('header .nv a');function upd(){const pj=P.some(p=>'#'+p.id===location.hash);let n='accueil';
  if(pj)n='projets';else{const y=innerHeight*.4;for(const id of ['experiences','projets']){const e=document.getElementById(id);if(e&&e.getBoundingClientRect().top<y)n=id}}
  const c=document.getElementById('contact');if(c&&c.getBoundingClientRect().bottom<=innerHeight+4)n='contact';
- L.forEach(a=>a.classList.toggle('on',a.dataset.n===n))}
+ L.forEach(a=>a.classList.toggle('on',a.dataset.n===n));const A=L.find(a=>a.dataset.n===n),G=$('header .gl');if(A&&G){G.style.width=A.offsetWidth+'px';G.style.translate=A.offsetLeft+'px 0';G.style.opacity=1}}
  addEventListener('scroll',upd,{passive:true});addEventListener('hashchange',()=>setTimeout(upd,250));addEventListener('resize',upd);setTimeout(upd,60)})();
 }
 </script>
