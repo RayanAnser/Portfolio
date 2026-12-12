@@ -265,6 +265,42 @@ em,.st span:nth-child(2){font-family:'Instrument Serif',Georgia,serif;font-style
 .rv.in{opacity:1;translate:none}
 .panel.rv .w{transform:translateX(9cqw);transition:transform .9s cubic-bezier(.2,.8,.2,1)}.panel.rv.in .w{transform:none}
 .panel.rv .c{scale:.5;transition:scale .9s cubic-bezier(.2,.8,.2,1),translate .6s cubic-bezier(.2,.8,.2,1)}.panel.rv.in .c{scale:1}
+
+/* v7 : noms entiers, barre latérale, captures */
+.panel{aspect-ratio:5/2.1}
+.panel .w{left:5cqw;top:50%;translate:0 -50%;font-size:var(--fs,28cqw);letter-spacing:-.045em}
+.panel .c{width:38cqw;height:38cqw;top:50%;margin-top:-19cqw;left:calc(var(--cx)*.6 + 38cqw)}
+.ph{height:min(42vw,calc(100svh - 150px))}
+@keyframes slide{from{translate:14cqw -50%}}
+.side{position:fixed;left:16px;top:50%;translate:0 -50%;z-index:9;display:none;flex-direction:column;gap:2px}
+.side a{display:flex;align-items:center;gap:10px;min-height:30px;font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:#8a8a8a;text-decoration:none}
+.side a:before{content:"";width:14px;height:1px;background:currentColor;transition:width .25s}
+.side a:hover,.side a.on{color:var(--ink)}.side a.on:before{width:34px;height:2px}
+.side a.sub{padding-left:10px}
+@media(min-width:1100px){.side{display:flex}main{padding-left:170px}header nav{padding-left:16px}.mq{margin-left:-170px}}
+.shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px max(8px,2.4vw) 18px;scrollbar-width:thin}
+.shots figure{margin:0;flex:none;scroll-snap-align:center;width:min(78%,1040px)}
+.shots figure.ph1{width:min(32%,300px)}
+.shots img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 0 0 1px #d9d9d9}
+.shots .ph1 img{border-radius:22px;box-shadow:0 0 0 6px #111}
+.shots figcaption{margin-top:12px;font-size:15px;max-width:34em}
+.shots figcaption b{font-weight:500}
+@media(max-width:640px){.shots figure{width:88%}.shots figure.ph1{width:58%}.panel{aspect-ratio:5/2.6}}
+
+/* v8 : page projet plus lisible */
+.intro{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px clamp(24px,5vw,80px);align-items:start;margin:clamp(28px,4.5vw,64px) 0 clamp(8px,2vw,24px)}
+.intro .st{margin:0;font-size:clamp(28px,4vw,60px);line-height:1.06;letter-spacing:-.035em}
+.intro .st span:nth-child(2){padding-left:0}
+.intro .meta{grid-template-columns:minmax(0,1fr);gap:0;margin:0}
+.intro .meta div{padding:12px 0 14px}
+.cs li{min-height:0;padding:clamp(20px,2.8vw,40px)}
+.cs .num{font-family:var(--mono);font-size:12px;font-weight:400;letter-spacing:.05em;line-height:1.4;color:var(--mute);margin:0;padding:0}
+.cs .num:after{width:8px;height:8px;margin-left:8px}
+.cs h2{font-family:var(--disp);text-transform:none;letter-spacing:-.02em;font-size:clamp(22px,2.2vw,32px);font-weight:500;color:var(--ink);line-height:1.1;margin:10px 0 12px}
+.cs p{font-size:clamp(15px,1.2vw,18px)}
+.try{margin:clamp(40px,5vw,80px) 0 16px}
+.try h2{font-size:clamp(26px,3.4vw,48px)}
+@media(max-width:800px){.intro{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;translate:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -279,6 +315,7 @@ em,.st span:nth-child(2){font-family:'Instrument Serif',Georgia,serif;font-style
   </nav>
 </header>
 <div class="ruler" aria-hidden="true"><i id="rI"></i></div>
+<nav class="side" id="side" aria-label="Sections de la page"></nav>
 
 <main>
 <div id="home">
@@ -390,14 +427,14 @@ const actx=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)(
 function tone(f,t=0,d=.5,type='triangle',v=.12){const a=actx();if(!a)return;const o=a.createOscillator(),g=a.createGain(),s=a.currentTime+t;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.02);g.gain.exponentialRampToValueAtTime(.0008,s+d);o.connect(g).connect(a.destination);o.start(s);o.stop(s+d+.05)}
 
 /* panels */
-const art=(p,tag,attr)=>`<${tag} class="panel" ${attr} style="--c:var(--${p.id});--cx:${p.cx}cqw;--ox:${p.ox}cqw"><span class="c"></span><span class="w" aria-hidden="true">${esc(p.n)}</span></${tag}>`;
+const art=(p,tag,attr)=>`<${tag} class="panel" ${attr} style="--c:var(--${p.id});--cx:${p.cx}cqw;--fs:${Math.min(28,150/p.n.length).toFixed(1)}cqw"><span class="c"></span><span class="w" aria-hidden="true">${esc(p.n)}</span></${tag}>`;
 $('#projets').innerHTML=P.map(p=>`<section class="unit" id="p-${p.id}"><div class="lab"><h2>${esc(p.n)}</h2><span class="s">${esc(p.m)}</span></div>${art(p,'a',`href="#${p.id}" aria-label="${esc(p.n)} : ouvrir le projet et sa démo"`)}<p class="cap">${esc(p.d)}</p></section>`).join('');
 
 /* the circle follows the pointer */
 if(!calm&&matchMedia('(hover:hover)').matches)document.addEventListener('pointermove',e=>{const pn=e.target.closest?.('.panel');
  $$('.panel .c').forEach(c=>{if(c.parentNode!==pn)c.style.translate=''});
- const c=pn&&$('.c',pn);if(!c)return;const r=pn.getBoundingClientRect(),d=r.height,base=parseFloat(pn.style.getPropertyValue('--cx'))/100*r.width;
- c.style.translate=`${e.clientX-r.left-d/2-base}px ${e.clientY-r.top-d/2}px`});
+ const c=pn&&$('.c',pn);if(!c)return;c.style.translate='';const r=c.getBoundingClientRect();
+ c.style.translate=`${e.clientX-r.left-r.width/2}px ${e.clientY-r.top-r.height/2}px`});
 
 /* launchpad */
 const X=[{id:'converteo',n:'Converteo',k:'Conseil Data x IA · depuis 2026',f:[261.6,392,523.3,659.3],r:0,c:0,h:4},{id:'xmelio',n:'Melio',k:'Fondateur · 2023 à 2025',f:[349.2,523.3,698.5],r:0,c:4,h:2},{id:'jellysmack',n:'Jellysmack',k:'Production · 2020 à 2022',f:[196,293.7,392],r:2,c:4,h:2}].map(x=>({...x,x:1}));
@@ -449,7 +486,7 @@ radar(d){
  return 'Essayer : trier une boîte de réception'},
 melio(d){
  const V=[['Mode','épurée, dansante'],['Basket','urbaine, tendue'],['Fitness','percutante, publicitaire']];
- d.innerHTML=`<p class="sw-lead">Glissez la barre vers la droite pour faire entrer la musique. <b>Mettez le son, c'est là que tout se joue.</b></p>
+ d.innerHTML=`<p class="sw-lead">Glissez la barre jusqu'au milieu de l'image pour faire entrer la musique. <b>Mettez le son, c'est là que tout se joue.</b></p>
  <div class="swp" id="swp" data-z="1" style="--x:0%"><video playsinline muted loop preload="metadata" poster="assets/melio-1.jpg" src="assets/melio-1.mp4"></video>
   <div class="sw-off" aria-hidden="true"></div><span class="sw-l a" aria-hidden="true">Avec Melio</span><span class="sw-l b" aria-hidden="true">Sans musique</span>
   <div class="sw-h" aria-hidden="true"><i>♪</i></div>
@@ -459,8 +496,8 @@ melio(d){
  <ol class="steps"><li class="done">La vidéo est envoyée</li><li class="done">Gemini la regarde</li><li class="done">Il en tire un prompt musical</li><li class="done">Le morceau est généré</li></ol>
  <p class="note">Vraies vidéos de démonstration de Melio : même image des deux côtés, la bande-son est celle composée pour la vidéo.</p>`;
  const w=$('#swp',d),v=$('video',d),r=$('#swR',d),eq=$$('#mEq i',d),S=$('#swS',d);
- function set(){const x=+r.value;w.style.setProperty('--x',x+'%');w.dataset.z=x===0?'1':'0';v.volume=Math.min(1,x/70);v.muted=x===0;
-  S.textContent=x===0?'Son coupé':'Musique à '+Math.round(v.volume*100)+' %';if(v.paused)v.play().catch(()=>{})}
+ function set(){const x=+r.value;w.style.setProperty('--x',x+'%');w.dataset.z=x===0?'1':'0';v.volume=Math.max(0,Math.min(1,(x-40)/45));v.muted=x<40;
+  S.textContent=x<40?(x===0?'Son coupé':'Encore un peu…'):'Musique à '+Math.round(v.volume*100)+' %';if(v.paused)v.play().catch(()=>{})}
  r.addEventListener('input',set);
  const t=setInterval(()=>{const on=!v.muted&&!v.paused;eq.forEach((e,i)=>e.style.height=on?(10+Math.abs(Math.sin(v.currentTime*5+i*.6))*80*v.volume*(.5+Math.random()*.5))+'%':'6%')},120);
  $$('[data-v]',d).forEach(b=>b.onclick=()=>{$$('[data-v]',d).forEach(x=>x.setAttribute('aria-pressed',x===b));const i=+b.dataset.v+1;v.poster=`assets/melio-${i}.jpg`;v.src=`assets/melio-${i}.mp4`;set()});
@@ -529,28 +566,38 @@ function MICHEL(d){
  $$('[data-q]',d).forEach(b=>b.onclick=()=>{q=+b.dataset.q;if(q===1)add=true;draw(1);tone(392,0,.18,'sine',.06);tone(523.3,.14,.3,'sine',.06)});
  draw()}
 
+/* side nav */
+const side=$('#side');let spy=null;
+function sideNav(items){side.innerHTML=items.map(i=>`<a href="${i[0]}" class="${i[2]||''}">${esc(i[1])}</a>`).join('');if(spy)spy.disconnect();
+ const L=$$('a',side).map(a=>[a,a.dataset.t?document.getElementById(a.dataset.t):null]);
+ items.forEach((i,k)=>{L[k][1]=i[3]?document.getElementById(i[3]):null});
+ if(!('IntersectionObserver' in window))return;
+ spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)L.forEach(([a,el])=>a.classList.toggle('on',el===e.target))}),{rootMargin:'-40% 0px -55% 0px'});
+ L.forEach(([a,el])=>{if(el){spy.observe(el);a.addEventListener('click',ev=>{ev.preventDefault();el.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'})})}})}
+const homeNav=()=>sideNav([['#accueil','Accueil','','accueil'],['#experiences','Parcours','','experiences']].concat(P.map(p=>['#p-'+p.id,p.n,'sub','p-'+p.id]),[['#contact','Contact','','contact']]));
 /* reveal on scroll */
 const io=calm||!('IntersectionObserver' in window)?null:new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -7% 0px'});
 function reveal(root){if(!io)return;$$('.x,.kpi li,.tags li,.cs li,.meta div,.try,.demo,.unit>.panel:not(.hero),a.panel,.cap,.chips li,.mq',root).forEach(el=>{if(el.classList.contains('rv'))return;
  const sib=[...el.parentNode.children].indexOf(el);el.style.setProperty('--i',Math.min(sib,7)%8);el.classList.add('rv');io.observe(el)})}
 $$('.hero .leg li').forEach((li,i)=>li.style.setProperty('--i',i));
-reveal($("#home"));
+reveal($("#home"));homeNav();
 /* ---------- views ---------- */
 const home=$('#home'),view=$('#view');let homeY=0;
 function project(p){const nx=P[(P.indexOf(p)+1)%P.length];
  view.style.setProperty('--c',`var(--${p.id})`);
  view.innerHTML=`<a class="back" href="#projets">← Tous les projets</a>
  <div class="lab"><span class="s">${esc(p.n)}</span><span class="s">${esc(p.m)}</span></div>${art(p,'div','aria-hidden="true"').replace('class="panel"','class="panel ph"')}
- <h1 class="st">${p.st.map(l=>`<span>${esc(l)}</span>`).join('')}</h1>
- <dl class="meta">${p.meta.map(m=>`<div><dt>${m[0]}</dt><dd>${esc(m[1])}</dd></div>`).join('')}</dl>
- <ol class="cs">${[['Le problème',p.pb],["L'approche",p.ap],['Le défi',p.ch],['Le résultat',p.rs]].map((b,i)=>`<li><span class="num" aria-hidden="true">0${i+1}</span><h2>${b[0]}</h2><p>${esc(b[1])}</p></li>`).join('')}</ol>
- <div class="try"><p class="s">Démo interactive</p><h2 id="dT"></h2></div><section class="demo" aria-labelledby="dT"></section>${p.id==='radar'?'<div class="try"><p class="s">Partout avec moi</p><h2 id="dT2">Michel, le compagnon vocal, sur trois appareils</h2></div><section class="demo" id="d2" aria-labelledby="dT2"></section>':''}
- <div class="built"><div class="s">Construit avec</div><ul class="chips">${p.sk.split(/[,.]\s*(?![^()]*\))/).filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="s" style="margin-top:8px">Dépôt privé, accès sur demande.</p></div>
+ <div class="intro"><h1 class="st" id="v-top">${p.st.map(l=>`<span>${esc(l)}</span>`).join('')}</h1>
+ <dl class="meta">${p.meta.map(m=>`<div><dt>${m[0]}</dt><dd>${esc(m[1])}</dd></div>`).join('')}</dl></div>
+ <div class="try" id="v-demo"><p class="s">Démo interactive</p><h2 id="dT"></h2></div><section class="demo" aria-labelledby="dT"></section>${p.id==='radar'?'<div class="try" id="v-shots"><p class="s">Captures de l\'application</p><h2>L\'interface, en vrai</h2></div><div class="shots" tabindex="0" aria-label="Captures d\'écran de Radar, à faire défiler"><figure><img src="assets/radar-semaine.jpg" width="1440" height="900" loading="lazy" alt="Radar sur ordinateur : la semaine en trois lignes Santé, Perso, Pro, la liste À faire maintenant et les chantiers"><figcaption><b>La semaine d\'un coup d\'œil.</b> Rendez-vous santé, perso et pro sur sept jours, et ce qui attend une réponse.</figcaption></figure><figure><img src="assets/radar-travail.jpg" width="1440" height="900" loading="lazy" alt="Radar, page Travail : trois messages à répondre avec un résumé et un statut pour chacun"><figcaption><b>Travail.</b> Chaque conversation arrive résumée, avec un verdict et un brouillon prêt à relire.</figcaption></figure><figure><img src="assets/radar-accueil.jpg" width="1440" height="900" loading="lazy" alt="Radar, accueil : raccourcis, résumé du jour et carte blanche pour coller un texte"><figcaption><b>Carte blanche.</b> On colle une confirmation ou on écrit « dentiste jeudi 15 h » : Radar classe et range.</figcaption></figure><figure class="ph1"><img src="assets/radar-mobile.jpg" width="780" height="1688" loading="lazy" alt="Radar sur téléphone"><figcaption><b>Téléphone.</b> La même page, pensée pour le pouce.</figcaption></figure><figure class="ph1"><img src="assets/radar-borne.jpg" width="780" height="1688" loading="lazy" alt="Radar en mode borne : une grande orbe et la consigne Touche l\'orbe pour que Michel écoute"><figcaption><b>Borne.</b> Le téléphone posé devient Michel : une orbe, la voix.</figcaption></figure></div><p class="note" style="padding-inline:max(8px,2.4vw)">Captures de la vraie application lancée en local, avec des données d\'exemple.</p><div class="try"><p class="s">Partout avec moi</p><h2 id="dT2">Michel, le compagnon vocal, sur trois appareils</h2></div><section class="demo" id="d2" aria-labelledby="dT2"></section>':''}
+ <div class="try" id="v-cs0"><p class="s">Étude de cas</p><h2>Comment c'est construit</h2></div><ol class="cs" id="v-cs">${[['Le problème',p.pb],["L'approche",p.ap],['Le défi',p.ch],['Le résultat',p.rs]].map((b,i)=>`<li><span class="num" aria-hidden="true">0${i+1}</span><h2>${b[0]}</h2><p>${esc(b[1])}</p></li>`).join('')}</ol>
+ <div class="built" id="v-built"><div class="s">Construit avec</div><ul class="chips">${p.sk.split(/[,.]\s*(?![^()]*\))/).filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="s" style="margin-top:8px">Dépôt privé, accès sur demande.</p></div>
  <div class="lab"><span class="s">Projet suivant</span><span class="s">${esc(nx.n)}</span></div>${art(nx,'a',`href="#${nx.id}" aria-label="Projet suivant : ${esc(nx.n)}"`)}`;
- $('#dT',view).textContent=DEMO[p.id]($('.demo',view));if(p.id==='radar')MICHEL($('#d2',view));reveal(view)}
+ $('#dT',view).textContent=DEMO[p.id]($('.demo',view));if(p.id==='radar')MICHEL($('#d2',view));reveal(view);
+ sideNav([['#projets','← Projets'],['#','Le projet','','v-top'],['#','Démo','','v-demo']].concat(p.id==='radar'?[['#','Interface','','v-shots'],['#','Michel','','d2']]:[],[['#','Étude de cas','','v-cs0'],['#','Technos','','v-built']],P.filter(x=>x!==p).map(x=>['#'+x.id,x.n,'sub'])))}
 function route(){const h=location.hash.slice(1),p=byId(h);stops.forEach(f=>f());stops=[];
  if(p){if(!home.hidden)homeY=scrollY;home.hidden=true;view.hidden=false;project(p);scrollTo({top:0,behavior:'instant'});document.title=p.n+', Rayan Anser'}
- else{const back=home.hidden;home.hidden=false;view.hidden=true;view.innerHTML='';document.title='Rayan Anser, projets';
+ else{const back=home.hidden;home.hidden=false;view.hidden=true;view.innerHTML='';if(back)homeNav();document.title='Rayan Anser, projets';
   const t=h&&h!=='projets'&&document.getElementById(h);
   if(t)t.scrollIntoView({block:'start'});else if(h==='projets'){if(back)scrollTo({top:homeY,behavior:'instant'});else $('#projets').scrollIntoView()}else if(back)scrollTo({top:0,behavior:'instant'})}
  onScroll()}
