@@ -492,6 +492,13 @@ header nav a.cta:hover{color:#fff;background:var(--radar)}
 @media(max-width:1000px){.intro .cs{border-left:0;border-top:1px solid var(--ink)}}
 @media(max-width:600px){.cs.cs2{grid-template-columns:minmax(0,1fr)}}
 .feat-l button[aria-pressed=true]{border-left-color:var(--c,var(--radar))}
+/* v25 : pied de page contact */
+.foot{display:flex;justify-content:space-between;align-items:end;gap:24px 40px;flex-wrap:wrap;margin-top:clamp(64px,9vw,140px);padding:clamp(24px,3vw,44px) max(8px,2.4vw) clamp(24px,3vw,40px);border-top:1px solid var(--ink)}
+.foot .s{font-family:var(--mono);text-transform:uppercase;letter-spacing:.05em;font-size:13px;color:#4a4a4a;margin:0 0 6px}
+.foot .mail{font-family:var(--disp);font-weight:500;font-size:clamp(22px,2.4vw,32px);letter-spacing:-.02em;color:var(--ink);text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px;overflow-wrap:anywhere}
+.foot nav{display:flex;align-items:center;gap:8px 28px;flex-wrap:wrap}
+.foot nav a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;color:var(--ink)}
+.foot nav .s{margin:0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;translate:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -552,18 +559,13 @@ header nav a.cta:hover{color:#fff;background:var(--radar)}
 
   <div id="projets"></div>
 
-  <section class="unit" id="contact" aria-labelledby="hCo">
-    <div class="lab"><h2 id="hCo">Contact</h2></div>
-    <div class="panel contact">
-      <a href="https://github.com/RayanAnser" style="left:5cqw;top:5cqw">GitHub</a>
-      <span class="off" style="right:5cqw;top:5cqw">LinkedIn</span>
-      <a href="mailto:rayan.anser.ray@gmail.com" style="left:50%;top:50%;translate:-50% -50%">Email</a>
-      <span class="off" style="left:5cqw;bottom:5cqw">CV</span>
-      <span style="right:5cqw;bottom:5cqw">2026</span>
-    </div>
-  </section>
+
 </div>
 <article id="view" hidden></article>
+<footer class="foot" id="contact">
+  <div><p class="s">Un poste, une mission, une question ?</p><a class="mail" href="mailto:rayan.anser.ray@gmail.com">rayan.anser.ray@gmail.com</a></div>
+  <nav aria-label="Liens"><a href="https://github.com/RayanAnser">GitHub</a><span class="s">© 2026 Rayan Anser</span></nav>
+</footer>
 </main>
 
 <script>
@@ -805,6 +807,7 @@ function route(){const h=location.hash.slice(1),p=byId(h);stops.forEach(f=>f());
   if(t)t.scrollIntoView({block:'start'});else if(h==='projets'){if(back)scrollTo({top:homeY,behavior:'instant'});else $('#projets').scrollIntoView()}else if(back)scrollTo({top:0,behavior:'instant'})}
  onScroll()}
 addEventListener('hashchange',route);route();
+$$('a[href="#contact"]').forEach(l=>l.addEventListener('click',e=>{e.preventDefault();$('#contact').scrollIntoView({behavior:calm?'auto':'smooth',block:'end'})}));
 }
 </script>
 </body>
