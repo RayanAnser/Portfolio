@@ -595,6 +595,34 @@ header nav .nv a.on{background:none;color:var(--ink);font-weight:500}
 header nav .nv a:hover{background:none;color:var(--ink)}
 @media(prefers-reduced-transparency:reduce){header nav{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}header nav:before{display:none}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){header nav{background:rgba(255,255,255,.94)}}
+/* v31 : choix de la vidéo à droite */
+.sw-g{display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,22vw,300px);gap:16px;align-items:start}
+.sw-c{display:flex;flex-direction:column;gap:8px}
+.sw-c>.s{margin-bottom:2px}
+.vc{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:center;text-align:left;padding:6px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--mute);transition:border-color .2s,background .2s,color .2s}
+.vc img{width:84px;aspect-ratio:16/10;object-fit:cover;border-radius:9px;display:block;filter:grayscale(1);transition:filter .25s}
+.vc b{display:block;font-weight:500;font-size:16px;color:var(--ink)}.vc i{display:block;font-style:normal;font-size:12.5px;line-height:1.3;margin-top:2px}
+.vc:hover{border-color:#999}.vc:hover img{filter:none}
+.vc[aria-pressed=true]{border-color:var(--ink);background:var(--soft);box-shadow:inset 4px 0 0 var(--melio)}
+.vc[aria-pressed=true] img{filter:none}
+#swS{margin-top:6px}
+@media(max-width:820px){.sw-g{grid-template-columns:minmax(0,1fr)}.sw-c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.sw-c>.s,#swS{grid-column:1/-1}.vc{grid-template-columns:minmax(0,1fr);gap:6px;padding:5px;border-radius:12px}.vc img{width:100%}.vc b{font-size:14px}.vc i{display:none}.vc[aria-pressed=true]{box-shadow:inset 0 -4px 0 var(--melio)}}
+/* v32 : barre du haut discrète */
+header{padding:0;transition:translate .3s ease,opacity .3s ease}
+header.hide{translate:0 -100%;opacity:0}
+header nav{width:auto;margin:0;padding:0 max(16px,2.4vw)!important;min-height:40px;gap:14px;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;justify-content:space-between}
+header nav:before{display:none}
+header.up nav{background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(0,0,0,.07)}
+header .me{font-size:13px;font-weight:500;gap:8px}
+.mk{grid-template-columns:5px 5px;gap:1.5px}.mk i{width:5px;height:5px;border-radius:1.5px}
+.nv{background:none;box-shadow:none;padding:0;gap:clamp(12px,1.6vw,22px)}
+.nv .gl{display:none}
+header nav .nv a{padding:10px 0;font-size:13px;color:#777;font-weight:400;border-radius:0;position:relative}
+header nav .nv a:hover{color:var(--ink);background:none}
+header nav .nv a.on{color:var(--ink);font-weight:400;background:none}
+header nav .nv a.on:after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1px;background:var(--ink)}
+@media(max-width:520px){header{padding-inline:0}header nav{padding:0 16px!important;gap:10px}header .me{font-size:0;gap:0}.mk{grid-template-columns:6px 6px}.mk i{width:6px;height:6px}header nav .nv a{padding:10px 0;font-size:12.5px}}
+@media(prefers-reduced-transparency:reduce){header.up nav{background:#fff}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;translate:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -748,12 +776,12 @@ const DEMO={
 melio(d){
  const V=[['Mode','épurée, dansante'],['Basket','urbaine, tendue'],['Fitness','percutante, publicitaire']];
  d.innerHTML=`<ol class="sw-st" id="swT"><li class="on"><b>Regardez</b><span>quelques secondes de la vidéo, sans le son.</span></li><li><b>Glissez la barre</b><span>vers la droite et écoutez la musique entrer. Pensez à monter le son.</span></li></ol>
- <div class="swp" id="swp" data-z="1" style="--x:0%"><video playsinline muted loop preload="metadata" poster="assets/melio-1.jpg" src="assets/melio-1.mp4"></video>
+ <div class="sw-g"><div class="sw-m"><div class="swp" id="swp" data-z="1" style="--x:0%"><video playsinline muted loop preload="metadata" poster="assets/melio-1.jpg" src="assets/melio-1.mp4"></video>
   <div class="sw-off" aria-hidden="true"></div><button type="button" class="sw-l a" data-go="100">Avec Melio</button><button type="button" class="sw-l b" data-go="0">Sans musique</button>
   <div class="sw-h" aria-hidden="true"><i>♪</i></div>
   <label class="sr" for="swR">Part de la vidéo avec la musique de Melio</label><input type="range" id="swR" min="0" max="100" value="0"></div>
  <div class="eq" id="mEq" aria-hidden="true">${'<i></i>'.repeat(28)}</div>
- <div class="tray" style="margin-top:14px">${V.map((v,i)=>`<button class="b o" data-v="${i}" aria-pressed="${i===0}">${v[0]}</button>`).join('')}<span class="s" id="swS" style="margin-left:auto" aria-live="polite">Son coupé</span></div>
+ </div><div class="sw-c" role="group" aria-label="Choisir une vidéo"><p class="s">Choisissez une vidéo</p>${V.map((v,i)=>`<button type="button" class="vc" data-v="${i}" aria-pressed="${i===0}"><img src="assets/melio-${i+1}.jpg" alt="" loading="lazy"><span><b>${v[0]}</b><i>Musique ${v[1]}</i></span></button>`).join('')}<span class="s" id="swS" aria-live="polite">Son coupé</span></div></div>
  <ol class="steps"><li class="done">La vidéo est envoyée</li><li class="done">L'IA la regarde</li><li class="done">Elle en déduit l'ambiance</li><li class="done">Le morceau est généré</li></ol>
  <p class="note">Vraies vidéos de démonstration de Melio : même image des deux côtés, la bande-son est celle composée pour la vidéo.</p>`;
  const w=$('#swp',d),v=$('video',d),r=$('#swR',d),eq=$$('#mEq i',d),S=$('#swS',d);
@@ -841,6 +869,7 @@ $$('a[href="#contact"]').forEach(l=>l.addEventListener('click',e=>{e.preventDefa
  if(pj)n='projets';else{const y=innerHeight*.4;for(const id of ['experiences','projets']){const e=document.getElementById(id);if(e&&e.getBoundingClientRect().top<y)n=id}}
  const c=document.getElementById('contact');if(c&&c.getBoundingClientRect().bottom<=innerHeight+4)n='contact';
  L.forEach(a=>a.classList.toggle('on',a.dataset.n===n));const A=L.find(a=>a.dataset.n===n),G=$('header .gl');if(A&&G){G.style.width=A.offsetWidth+'px';G.style.translate=A.offsetLeft+'px 0';G.style.opacity=1}}
+ {const H=$('header');let ly=scrollY;addEventListener('scroll',()=>{const y=scrollY;if(y<80){H.classList.remove('hide','up')}else if(y>ly+6){H.classList.add('hide');H.classList.remove('up')}else if(y<ly-6){H.classList.remove('hide');H.classList.add('up')}ly=y},{passive:true});H.addEventListener('focusin',()=>H.classList.remove('hide'))}
  addEventListener('scroll',upd,{passive:true});addEventListener('hashchange',()=>setTimeout(upd,250));addEventListener('resize',upd);setTimeout(upd,60)})();
 }
 </script>
