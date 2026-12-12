@@ -576,6 +576,14 @@ header nav .nv a{padding:8px 14px;border-radius:99px;line-height:1;color:#444;tr
 header nav .nv a:hover{color:var(--ink);background:rgba(255,255,255,.9)}
 header nav .nv a.on{background:var(--ink);color:#fff}
 @media(max-width:520px){header{padding-inline:8px}header nav{gap:8px;padding-left:10px!important}header .me{font-size:0;gap:0}.mk{grid-template-columns:8px 8px}.mk i{width:8px;height:8px}header nav .nv a{padding:8px 10px;font-size:13px}}
+.sw-st{list-style:none;padding:0;margin:0 0 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;counter-reset:sw}
+.sw-st li{counter-increment:sw;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;color:var(--mute);transition:border-color .25s,color .25s,background .25s}
+.sw-st li:before{content:counter(sw);grid-row:1/3;width:24px;height:24px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;font-size:12px;font-weight:500}
+.sw-st b{font-weight:500;font-size:15px}.sw-st span{grid-column:2;font-size:13.5px;line-height:1.4}
+.sw-st li.on{border-color:var(--ink);color:var(--ink);background:var(--soft)}
+.sw-st li.on:before{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sw-st li.ok:before{content:"✓";background:var(--melio);border-color:var(--melio);color:#000}
+@media(max-width:640px){.sw-st{grid-template-columns:minmax(0,1fr);gap:6px}.sw-st li{padding:9px 12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;translate:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -728,7 +736,7 @@ addEventListener('scroll',onScroll,{passive:true});
 const DEMO={
 melio(d){
  const V=[['Mode','épurée, dansante'],['Basket','urbaine, tendue'],['Fitness','percutante, publicitaire']];
- d.innerHTML=`<p class="sw-lead">Glissez la barre vers la droite pour faire entrer la musique. <b>Mettez le son, c'est là que tout se joue.</b></p>
+ d.innerHTML=`<ol class="sw-st" id="swT"><li class="on"><b>Regardez</b><span>quelques secondes de la vidéo, sans le son.</span></li><li><b>Glissez la barre</b><span>vers la droite et écoutez la musique entrer. Pensez à monter le son.</span></li><li><b>Comparez</b><span>en revenant à gauche, puis essayez une autre vidéo.</span></li></ol>
  <div class="swp" id="swp" data-z="1" style="--x:0%"><video playsinline muted loop preload="metadata" poster="assets/melio-1.jpg" src="assets/melio-1.mp4"></video>
   <div class="sw-off" aria-hidden="true"></div><button type="button" class="sw-l a" data-go="100">Avec Melio</button><button type="button" class="sw-l b" data-go="0">Sans musique</button>
   <div class="sw-h" aria-hidden="true"><i>♪</i></div>
@@ -738,14 +746,15 @@ melio(d){
  <ol class="steps"><li class="done">La vidéo est envoyée</li><li class="done">L'IA la regarde</li><li class="done">Elle en déduit l'ambiance</li><li class="done">Le morceau est généré</li></ol>
  <p class="note">Vraies vidéos de démonstration de Melio : même image des deux côtés, la bande-son est celle composée pour la vidéo.</p>`;
  const w=$('#swp',d),v=$('video',d),r=$('#swR',d),eq=$$('#mEq i',d),S=$('#swS',d);
- let seen=false,heard=false;
+ let seen=false,heard=false,full=false;
  function set(){const x=+r.value;w.style.setProperty('--x',x+'%');w.dataset.z=x===0?'1':'0';v.volume=Math.max(0,Math.min(1,(x-25)/50));v.muted=x<25;
   if(x>=25&&!heard){heard=true;v.currentTime=0}
+  {const k=!heard?0:(x>=25&&!full?1:2);if(x>=95)full=true;$$('#swT li',d).forEach((l,i)=>{l.classList.toggle('on',i===(full&&x<95?2:k));l.classList.toggle('ok',i<(full&&x<95?2:k))})}
   S.textContent=x<25?(x===0?'Son coupé':'Encore un peu…'):'Musique à '+Math.round(v.volume*100)+' %';if(v.paused&&seen)v.play().catch(()=>{})}
  r.addEventListener('input',set);
  let an=0;$$('[data-go]',d).forEach(b=>b.onclick=()=>{cancelAnimationFrame(an);const to=+b.dataset.go,from=+r.value,t0=performance.now(),T=calm?1:450;(function step(t){const k=Math.min(1,(t-t0)/T),e=1-Math.pow(1-k,3);r.value=from+(to-from)*e;set();if(k<1)an=requestAnimationFrame(step)})(t0)});
  const t=setInterval(()=>{const on=!v.muted&&!v.paused;eq.forEach((e,i)=>e.style.height=on?(10+Math.abs(Math.sin(v.currentTime*5+i*.6))*80*v.volume*(.5+Math.random()*.5))+'%':'6%')},120);
- $$('[data-v]',d).forEach(b=>b.onclick=()=>{$$('[data-v]',d).forEach(x=>x.setAttribute('aria-pressed',x===b));const i=+b.dataset.v+1;v.poster=`assets/melio-${i}.jpg`;v.src=`assets/melio-${i}.mp4`;heard=false;cancelAnimationFrame(an);r.value=0;set()});
+ $$('[data-v]',d).forEach(b=>b.onclick=()=>{$$('[data-v]',d).forEach(x=>x.setAttribute('aria-pressed',x===b));const i=+b.dataset.v+1;v.poster=`assets/melio-${i}.jpg`;v.src=`assets/melio-${i}.mp4`;heard=false;full=false;cancelAnimationFrame(an);r.value=0;set()});
  let vio=null;if('IntersectionObserver' in window){vio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!seen){seen=true;v.currentTime=0}v.play().catch(()=>{})}else v.pause()}),{threshold:.55});vio.observe(w)}else{seen=true;v.play().catch(()=>{})}
  stops.push(()=>{clearInterval(t);v.pause();if(vio)vio.disconnect()});
  return 'Essayer : la même vidéo, sans puis avec sa musique'},
