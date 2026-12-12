@@ -453,6 +453,31 @@ header nav a.cta:hover{color:#fff;background:var(--radar)}
 .rail a span{position:absolute;left:calc(100% + 6px);top:50%;translate:-4px -50%;padding:5px 10px;border-radius:99px;background:var(--ink);color:#fff;font-size:12.5px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,translate .15s}
 .rail a:hover span,.rail a:focus-visible span{opacity:1;translate:0 -50%}
 @media(min-width:900px){.rail{display:flex}}
+/* v21 : comment ça fonctionne */
+.hw .s{font-family:var(--mono);text-transform:uppercase;letter-spacing:.05em;font-size:13px;color:#4a4a4a;margin:0 0 6px}
+.hw ol{list-style:none;margin:0;padding:0}
+.hw li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;padding:13px 0 14px;border-top:1px solid var(--ink);font-weight:500;font-size:clamp(16px,1.45vw,21px);line-height:1.3;letter-spacing:-.01em}
+.hw li span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--mono);font-size:12px;font-weight:400;letter-spacing:0}
+.hw li:last-child span{background:var(--c,var(--ink));color:#000;box-shadow:0 0 0 1px rgba(0,0,0,.4)}
+.meta.mt{margin-top:clamp(40px,6vw,88px);margin-bottom:clamp(24px,3vw,40px)}
+/* v22 : étude de cas compacte, avant la démo */
+.cs{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(20px,3vw,44px);border-bottom:1px solid var(--ink)}
+.cs li{padding:clamp(14px,1.6vw,24px) clamp(14px,1.6vw,24px) clamp(18px,2vw,28px);border-bottom:0!important;border-right:1px solid var(--line)}
+.cs li:last-child{border-right:0}
+.cs li:first-child{padding-left:max(8px,2.4vw)}
+.cs h2{font-size:clamp(17px,1.45vw,21px);margin:6px 0 8px}
+.cs p{font-size:clamp(13.5px,1vw,15px);line-height:1.5;color:#3a3a3a;max-width:none}
+@media(max-width:1000px){.cs{grid-template-columns:repeat(2,minmax(0,1fr))}.cs li:nth-child(2){border-right:0}.cs li:nth-child(-n+2){border-bottom:1px solid var(--line)!important}}
+@media(max-width:600px){.cs{grid-template-columns:minmax(0,1fr)}.cs li{border-right:0;border-bottom:1px solid var(--line)!important}.cs li:last-child{border-bottom:0!important}}
+/* v23 : étude de cas à droite de l'accroche */
+.intro{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}
+.intro .cs{grid-template-columns:repeat(2,minmax(0,1fr));margin:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.intro .cs li{padding:16px 20px 20px 0!important;border-right:0;border-bottom:1px solid var(--line)!important}
+.intro .cs li:nth-child(odd){border-right:1px solid var(--line);}
+.intro .cs li:nth-child(even){padding-left:20px!important}
+.intro .cs li:nth-last-child(-n+2){border-bottom:0!important}
+@media(max-width:1000px){.intro{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.intro .cs{grid-template-columns:minmax(0,1fr)}.intro .cs li:nth-child(n){border-right:0!important;padding-left:0!important;border-bottom:1px solid var(--line)!important}.intro .cs li:nth-child(n):last-child{border-bottom:0!important}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;translate:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -530,7 +555,7 @@ header nav a.cta:hover{color:#fff;background:var(--radar)}
 <script>
 {
 const P=[
-{id:'radar',n:'Radar',k:'Assistant personnel',ox:-3.9,cx:45.8,f:[261.6,329.6,392,523.3],m:'2026 · En production',
+{id:'radar',how:["Mes messages et mes rendez-vous arrivent dans Radar.","Un premier modèle écarte spams et publicités.","Claude résume chaque message et rédige un brouillon de réponse.","Je relis, je valide : rien ne part sans moi."],n:'Radar',k:'Assistant personnel',ox:-3.9,cx:45.8,f:[261.6,329.6,392,523.3],m:'2026 · En production',
  d:"Assistant qui prépare mes réponses, avec Michel, son compagnon vocal, sur ordinateur, bureau et téléphone.",
  st:['Radar prépare mes réponses.','Je valide.','Rien ne part sans moi.'],
  meta:[['Rôle','Conception et développement, seul, avec Claude Code en binôme'],['Période','Novembre à décembre 2026'],['Statut','En ligne sur Railway, 943 tests automatisés']],
@@ -539,7 +564,7 @@ const P=[
  ch:"Laisser une IA écrire sans jamais envoyer à ma place. Un message n'entre en file qu'après « Valider et envoyer » puis « Confirmer l'envoi », avec l'empreinte SHA-256 du texte exact revérifiée avant l'envoi et un plafond de 5 envois par jour. Michel, le compagnon vocal, n'a aucun outil d'envoi, et un test le vérifie.",
  rs:"Compagnon vocal temps réel (WebRTC), pilotage par gestes et par regard calculé dans le navigateur (aucune image ne quitte l'appareil), résumé quotidien sur Telegram, coque de bureau Windows en Tauri.",
  sk:"Python, FastAPI, SQLite, API Claude (Haiku et Sonnet), OpenAI Realtime, MediaPipe, Playwright, Tauri et Rust, Railway"},
-{id:'melio',n:'Melio',k:'Musique générée pour la vidéo',ox:-3.6,cx:41.7,f:[349.2,440,523.3,698.5],m:'2023–2025 · Produit',
+{id:'melio',how:["Je dépose une vidéo.","Gemini la regarde : ambiance, tempo, instruments.","Il en tire un prompt musical.","Le morceau est généré, prêt à télécharger."],n:'Melio',k:'Musique générée pour la vidéo',ox:-3.6,cx:41.7,f:[349.2,440,523.3,698.5],m:'2023–2025 · Produit',
  d:"Une musique originale générée pour chaque vidéo.",
  st:['Melio regarde la vidéo,','en déduit l\'ambiance','et compose la bande-son.'],
  meta:[['Rôle','Fondateur et Product Manager, développeur principal (191 commits) dans une équipe de 5'],['Période','2023 à 2025'],['Statut','Produit avec abonnements Stripe, plus de 250 pull requests fusionnées']],
@@ -548,7 +573,7 @@ const P=[
  ch:"Les API de génération musicale changent et tombent. Quatre fournisseurs ont été branchés (GoAPI, MusicAPI, Mureka, sunoapi.org) derrière la même interface, pour basculer par configuration.",
  rs:"Comptes, historique des analyses, régénération d'un morceau, abonnements et webhooks Stripe, front marketing sur Webflow.",
  sk:"Ruby on Rails 7, PostgreSQL, Sidekiq et Redis, Gemini, Suno, API Spotify, Stripe, Cloudinary, Webflow"},
-{id:'livesaga',n:'LiveSaga',k:'Performance live',ox:-84.7,cx:8.3,f:[220,277.2,329.6,440],m:'2025 · Prototype de scène',
+{id:'livesaga',how:["Le public choisit une péripétie, je la lance au Launchpad.","Whisper transcrit la voix, Gemini écrit le plan suivant.","L'image, la vidéo et la musique sont générées.","Le nouveau plan s'affiche sur l'écran de scène."],n:'LiveSaga',k:'Performance live',ox:-84.7,cx:8.3,f:[220,277.2,329.6,440],m:'2025 · Prototype de scène',
  d:"Une saga musicale et visuelle dirigée en direct au Launchpad.",
  st:['Une saga jouée en direct.','Le public choisit.','Je dirige au Launchpad.'],
  meta:[['Rôle','Conception et développement, seul'],['Période','2025'],['Statut','Prototype de performance']],
@@ -557,7 +582,7 @@ const P=[
  ch:"Garder une continuité visuelle d'un plan à l'autre. La dernière image de la vidéo précédente est extraite avec ffmpeg, et Gemini écrit le plan suivant à partir de cette image et de la péripétie choisie.",
  rs:"Prototype complet de la chaîne. Un script d'analyse des pistes (tempo, tonalité par chromagramme, découpe en phrases et boucles) prépare la matière musicale, et la partition lumineuse se joue sur le Launchpad.",
  sk:"Rails 7, ActionCable, OSC et MIDI, Python (mido, librosa), Whisper, SDXL Lightning, Wan 2.2, Gemini, ffmpeg"},
-{id:'neutra',n:'Neutra',k:"Comparateur d'actualité",ox:-3.3,cx:-12.5,f:[196,246.9,293.7,392],m:'2025 · Prototype',
+{id:'neutra',how:["Les articles du jour arrivent de l'API GNews.","Un modèle de langue regroupe ceux qui parlent du même sujet.","Chaque source porte un score de bord politique.","Je vois, par sujet, la répartition gauche, centre, droite."],n:'Neutra',k:"Comparateur d'actualité",ox:-3.3,cx:-12.5,f:[196,246.9,293.7,392],m:'2025 · Prototype',
  d:"L'actualité regroupée par sujet, avec le bord des sources.",
  st:['Un sujet.','Plusieurs médias.','De quel bord ?'],
  meta:[['Rôle','Conception et développement, seul'],['Période','Décembre 2025'],['Statut','Prototype fonctionnel']],
@@ -748,9 +773,10 @@ function project(p){const nx=P[(P.indexOf(p)+1)%P.length];
  view.innerHTML=`<a class="back" href="#projets">← Tous les projets</a>
  <div class="lab"><span class="s">${esc(p.n)}</span><span class="s">${esc(p.m)}</span></div>${art(p,'div','aria-hidden="true"').replace('class="panel"','class="panel ph"')}
  <div class="intro"><h1 class="st" id="v-top">${p.st.map(l=>`<span>${esc(l)}</span>`).join('')}</h1>
- <dl class="meta">${p.meta.map(m=>`<div><dt>${m[0]}</dt><dd>${esc(m[1])}</dd></div>`).join('')}</dl></div>
+ <ol class="cs" id="v-cs">${[['Le problème',p.pb],["L'approche",p.ap],['Le défi',p.ch],['Le résultat',p.rs]].map((b,i)=>`<li><span class="num" aria-hidden="true">0${i+1}</span><h2>${b[0]}</h2><p>${esc(b[1])}</p></li>`).join('')}</ol></div>
  ${p.id==='radar'?'<div class="try" id="v-shots"><p class="s">Ce que fait Radar</p><h2>Il prépare, je valide</h2></div><div class="feat"><ol class="feat-l"><li><button type="button" data-f="0" data-src="assets/radar-travail.jpg" data-alt="Radar, page Travail : messages résumés avec un statut pour chacun" data-p="0" aria-pressed="true"><span class="n">01</span><b>Il trie mes messages</b><span class="d">Chaque conversation arrive résumée, avec un verdict et un brouillon de réponse. Rien ne part sans ma validation.</span></button></li><li><button type="button" data-f="1" data-src="assets/radar-semaine.jpg" data-alt="Radar : la semaine en trois lignes Santé, Perso, Pro" data-p="0" aria-pressed="false"><span class="n">02</span><b>Il tient ma semaine</b><span class="d">Rendez-vous santé, perso et pro sur sept jours, et la liste de ce qui attend une réponse.</span></button></li><li><button type="button" data-f="2" data-src="assets/radar-accueil.jpg" data-alt="Radar, accueil : raccourcis, résumé du jour et carte blanche" data-p="0" aria-pressed="false"><span class="n">03</span><b>Il range ce que je lui donne</b><span class="d">Je colle une confirmation ou j\'écris « dentiste jeudi 15 h » : il comprend, classe et range.</span></button></li><li><button type="button" data-f="3" data-src="assets/radar-mobile.jpg" data-alt="Radar sur téléphone" data-p="1" aria-pressed="false"><span class="n">04</span><b>Il me suit sur le téléphone</b><span class="d">La même application, pensée pour le pouce.</span></button></li><li><button type="button" data-f="4" data-src="assets/radar-borne.jpg" data-alt="Radar en mode borne : une grande orbe" data-p="1" aria-pressed="false"><span class="n">05</span><b>Il m\'écoute : Michel</b><span class="d">Le téléphone posé devient une borne. Une orbe, la voix, et Michel répond.</span></button></li></ol><figure class="feat-v"><img id="featI" src="assets/radar-travail.jpg" alt="Radar, page Travail : messages résumés avec un statut pour chacun"><figcaption class="s">Vraie application, données d\'exemple</figcaption></figure></div><div class="try"><p class="s">Partout avec moi</p><h2 id="dT2">Michel, le compagnon vocal, sur trois appareils</h2></div><section class="demo" id="d2" aria-labelledby="dT2"></section>':''}<div class="try" id="v-demo"><p class="s">${p.id==='radar'?'À vous d\'essayer':'Démo interactive'}</p><h2 id="dT"></h2></div><section class="demo" aria-labelledby="dT"></section>
- <div class="try" id="v-cs0"><p class="s">Étude de cas</p><h2>Comment c'est construit</h2></div><ol class="cs" id="v-cs">${[['Le problème',p.pb],["L'approche",p.ap],['Le défi',p.ch],['Le résultat',p.rs]].map((b,i)=>`<li><span class="num" aria-hidden="true">0${i+1}</span><h2>${b[0]}</h2><p>${esc(b[1])}</p></li>`).join('')}</ol>
+
+ <dl class="meta mt">${p.meta.map(m=>`<div><dt>${m[0]}</dt><dd>${esc(m[1])}</dd></div>`).join('')}</dl>
  <div class="built" id="v-built"><div class="s">Construit avec</div><ul class="chips">${p.sk.split(/[,.]\s*(?![^()]*\))/).filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="s" style="margin-top:8px">Dépôt privé, accès sur demande.</p></div>
  <a class="try nxt" href="#${nx.id}"><p class="s">Continuer</p><h2>Projet suivant : ${esc(nx.n)} <span aria-hidden="true">→</span></h2></a>${art(nx,'a',`href="#${nx.id}" aria-label="Projet suivant : ${esc(nx.n)}"`)}`;
  $('#dT',view).textContent=DEMO[p.id]($('.demo',view));if(p.id==='radar'){MICHEL($('#d2',view));const I=$('#featI',view),fb=$$('.feat-l button',view);fb.forEach(b=>b.onclick=()=>{fb.forEach(x=>x.setAttribute('aria-pressed',x===b));I.src=b.dataset.src;I.alt=b.dataset.alt;I.parentNode.classList.toggle('pt',b.dataset.p==='1')})}
