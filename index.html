@@ -510,6 +510,34 @@ header nav a.cta:hover{color:#fff;background:var(--radar)}
 .ei{width:15px;height:15px;margin-right:7px;vertical-align:-1px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .kpi b{white-space:nowrap}
 @media(max-width:640px){.sw-l{top:8px;padding:4px 10px;min-height:26px;font-size:11px}.sw-l.a{left:8px}.sw-l.b{right:8px}.eq{height:18px;margin-top:8px}}
+/* v27 : expériences compactes, démo plus vite */
+details.xc{padding:0;overflow:visible}
+details.xc>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.2fr) minmax(0,.9fr) auto;align-items:center;gap:8px 24px;padding:clamp(16px,1.8vw,26px) max(20px,2.4vw)}
+details.xc>summary::-webkit-details-marker{display:none}
+details.xc>summary:hover{background:var(--soft)}
+details.xc h3{font-size:clamp(30px,3.6vw,54px);line-height:1;margin:0}
+details.xc .xr{padding:0;font-size:clamp(15px,1.3vw,19px)}
+.xk{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.xk b{font-family:var(--disp);font-weight:500;font-size:clamp(20px,2vw,30px);letter-spacing:-.03em;white-space:nowrap}
+.xk span{font-size:13px;color:var(--mute)}
+.xp{width:34px;height:34px;border-radius:50%;border:1px solid var(--ink);position:relative;flex:none;transition:rotate .25s,background .2s}
+.xp:before,.xp:after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:var(--ink);translate:-50% -50%}
+.xp:after{rotate:90deg}
+details.xc[open] .xp{rotate:45deg;background:var(--c,var(--ink))}
+details.xc[open] .xp:before,details.xc[open] .xp:after{background:#fff}
+details.xc[style][open] .xp:before,details.xc[style][open] .xp:after{background:#000}
+.xb{padding:0 max(20px,2.4vw) clamp(20px,2.4vw,36px);container-type:inline-size}
+.xb .xs{display:block;margin-top:4px}
+.xb .xd{margin:14px 0 22px}
+.xb .kpi b{font-size:clamp(26px,3.4cqw,40px)}
+.x.edu{padding:clamp(16px,1.8vw,24px) max(20px,2.4vw)}
+.x.edu b{font-size:16px}
+.topl{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.jump{font-size:13px;font-weight:500;text-decoration:none;color:#fff;background:var(--ink);padding:8px 14px;border-radius:99px;white-space:nowrap}
+.jump:hover{box-shadow:0 0 0 3px var(--c)}
+@media(max-width:640px){details.xc>summary{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:14px 20px}details.xc h3{font-size:28px;grid-column:1}details.xc .xr{grid-column:1;font-size:14px}details.xc .xr .s{display:inline;margin:0 0 0 8px}.xk{grid-column:1}.xk b{font-size:16px}.xp{grid-column:2;grid-row:1/4;width:30px;height:30px}
+ .x.edu{gap:10px;padding:14px 20px}.x.edu b{font-size:15px}
+ #view .panel.ph{height:120px}#view .intro .st{font-size:26px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;translate:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -544,22 +572,13 @@ header nav a.cta:hover{color:#fff;background:var(--radar)}
   <div class="mq" aria-hidden="true"><div><span>Produit</span><span>IA générative</span><span>Conseil</span><span>Musique</span><span>Improvisation</span><span>Produit</span><span>IA générative</span><span>Conseil</span><span>Musique</span><span>Improvisation</span></div></div>
 
   <section class="unit" id="experiences" aria-labelledby="hXp">
-    <div class="lab"><h2 id="hXp">Expériences</h2><span class="s">2020 à aujourd'hui</span></div>
-    <article class="x" id="x-converteo">
-      <div class="xh"><h3>Converteo</h3><p class="xr">Consultant Data x IA<span class="s">Depuis 2026 · cabinet de conseil en data et IA · secteur bancaire, client anonymisé</span></p></div>
-      <p class="xd">J'interviens au sein de la practice Data x IA, à la croisée du produit, de l'IA et du terrain : cadrer le besoin, prototyper vite, puis construire ce qui sera réellement utilisé et, surtout, le mettre en production.</p>
-      <ul class="tags"><li><b>IA générative appliquée</b><ul class="skl"><li>LLM (Claude, Gemini, GPT)</li><li>Prompt engineering</li><li>Agents et outils</li><li>RAG</li><li>Embeddings et clustering</li><li>Voix temps réel</li><li>Transcription</li><li>Génération de musique, d'image et de vidéo</li></ul></li><li><b>Pipelines IA</b><span class="s">De la donnée brute au résultat en production</span></li><li><b>Product management technique</b><span class="s">Du besoin métier à la mise en production</span></li></ul>
-    </article>
-    <article class="x" id="x-xmelio" style="--c:var(--melio)">
-      <div class="xh"><h3>Melio</h3><p class="xr">Fondateur et CTPO<span class="s">Paris · 2023 à 2025 · SaaS B2B</span></p></div>
-      <p class="xd">Une plateforme qui analyse une vidéo et compose sa musique sur mesure. J'ai porté la vision produit, mené la recherche utilisateur, puis conçu et développé toute la chaîne IA, de l'analyse des scènes à la génération audio.</p>
-      <ul class="kpi"><li><b>700</b><span>utilisateurs</span></li><li><b>10 000</b><span>musiques générées</span></li></ul>
-    </article>
-    <article class="x" id="x-jellysmack" style="--c:var(--radar)">
-      <div class="xh"><h3>Jellysmack</h3><p class="xr">Head of Production, formats courts<span class="s">Levallois-Perret · 2020 à 2022 · poste en anglais</span></p></div>
-      <p class="xd">Un groupe de médias sociaux à 10 milliards de vues par mois. J'ai dirigé la production de formats courts pour TikTok, YouTube Shorts et Instagram Reels, et construit les outils internes de suivi des performances avec les data analysts.</p>
-      <ul class="kpi"><li><b>1 milliard</b><span>de vues générées sur mes vidéos, et plus</span></li></ul>
-    </article>
+    <div class="lab"><h2 id="hXp">Expériences</h2><span class="s">Ouvrez une ligne pour le détail</span></div>
+    <details class="x xc" id="x-converteo"><summary><h3>Converteo</h3><p class="xr">Consultant Data x IA<span class="s">Depuis 2026</span></p><p class="xk"><b>Data x IA</b><span>conseil, secteur bancaire</span></p><i class="xp" aria-hidden="true"></i></summary><div class="xb"><p class="s xs">Depuis 2026 · cabinet de conseil en data et IA · secteur bancaire, client anonymisé</p><p class="xd">J'interviens au sein de la practice Data x IA, à la croisée du produit, de l'IA et du terrain : cadrer le besoin, prototyper vite, puis construire ce qui sera réellement utilisé et, surtout, le mettre en production.</p>
+      <ul class="tags"><li><b>IA générative appliquée</b><ul class="skl"><li>LLM (Claude, Gemini, GPT)</li><li>Prompt engineering</li><li>Agents et outils</li><li>RAG</li><li>Embeddings et clustering</li><li>Voix temps réel</li><li>Transcription</li><li>Génération de musique, d'image et de vidéo</li></ul></li><li><b>Pipelines IA</b><span class="s">De la donnée brute au résultat en production</span></li><li><b>Product management technique</b><span class="s">Du besoin métier à la mise en production</span></li></ul></div></details>
+    <details class="x xc" id="x-xmelio" style="--c:var(--melio)"><summary><h3>Melio</h3><p class="xr">Fondateur et CTPO<span class="s">2023 à 2025</span></p><p class="xk"><b>700</b><span>utilisateurs</span></p><i class="xp" aria-hidden="true"></i></summary><div class="xb"><p class="s xs">Paris · 2023 à 2025 · SaaS B2B</p><p class="xd">Une plateforme qui analyse une vidéo et compose sa musique sur mesure. J'ai porté la vision produit, mené la recherche utilisateur, puis conçu et développé toute la chaîne IA, de l'analyse des scènes à la génération audio.</p>
+      <ul class="kpi"><li><b>700</b><span>utilisateurs</span></li><li><b>10 000</b><span>musiques générées</span></li></ul></div></details>
+    <details class="x xc" id="x-jellysmack" style="--c:var(--radar)"><summary><h3>Jellysmack</h3><p class="xr">Head of Production, formats courts<span class="s">2020 à 2022</span></p><p class="xk"><b>1 milliard</b><span>de vues</span></p><i class="xp" aria-hidden="true"></i></summary><div class="xb"><p class="s xs">Levallois-Perret · 2020 à 2022 · poste en anglais</p><p class="xd">Un groupe de médias sociaux à 10 milliards de vues par mois. J'ai dirigé la production de formats courts pour TikTok, YouTube Shorts et Instagram Reels, et construit les outils internes de suivi des performances avec les data analysts.</p>
+      <ul class="kpi"><li><b>1 milliard</b><span>de vues générées sur mes vidéos, et plus</span></li></ul></div></details>
     <div class="x edu">
       <p><b><svg class="ei" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>Le Wagon</b><span class="s">Développement web · Paris · 2022 à 2023</span></p>
       <p><b><svg class="ei" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 6.5 8 3.5l6.5 3L8 9.5z"/><path d="M4.5 8.2v2.6c1 .9 2.2 1.3 3.5 1.3s2.5-.4 3.5-1.3V8.2"/></svg>Kedge Business School</b><span class="s">Master Grande École, marketing · 2015 à 2019</span></p>
@@ -653,7 +672,7 @@ $('#legX').innerHTML=X.map(row).join('');$('#leg').innerHTML=P.map(row).join('')
 const hero=$('#hero');
 function play(id){const p=B.find(x=>x.id===id),b=$(`.q[data-id="${id}"]`);p.f.forEach((f,i)=>tone(f,i*.09,.9));
  $$('i',b).forEach((c,i)=>{const r=Math.round(Math.hypot(i%4-1.5,(i>>2)-(p.h-1)/2));setTimeout(()=>{c.classList.add('on');setTimeout(()=>c.classList.remove('on'),240)},calm?0:r*90)});
- setTimeout(()=>{if(p.x)$('#x-'+id).scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});else location.hash=id},calm?0:160)}
+ setTimeout(()=>{if(p.x){const e=$('#x-'+id);$$('details.xc').forEach(d=>d.open=d===e);e.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'})}else location.hash=id},calm?0:160)}
 $$('[data-id]',hero).forEach(b=>{b.addEventListener('click',()=>play(b.dataset.id));
  const hot=v=>$$(`[data-id="${b.dataset.id}"]`,hero).forEach(x=>x.classList.toggle('hot',v));
  b.addEventListener('pointerenter',()=>hot(1));b.addEventListener('pointerleave',()=>hot(0));b.addEventListener('focus',()=>hot(1));b.addEventListener('blur',()=>hot(0))});
@@ -752,7 +771,7 @@ reveal($("#home"));homeNav();
 const home=$('#home'),view=$('#view');let homeY=0;
 function project(p){const nx=P[(P.indexOf(p)+1)%P.length];
  view.style.setProperty('--c',`var(--${p.id})`);
- view.innerHTML=`<a class="back" href="#projets">← Tous les projets</a>
+ view.innerHTML=`<div class="topl"><a class="back" href="#projets">← Tous les projets</a><a class="jump" href="#v-demo" id="jmp">${p.id==='radar'?'Voir ce qu’il fait':'Aller à la démo'} <span aria-hidden="true">↓</span></a></div>
  <div class="lab"><span class="s">${esc(p.n)}</span><span class="s">${esc(p.m)}</span></div>${art(p,'div','aria-hidden="true"').replace('class="panel"','class="panel ph"')}
  <div class="intro"><h1 class="st" id="v-top">${p.st.map(l=>`<span>${esc(l)}</span>`).join('')}</h1>
  <ol class="cs" id="v-cs">${[['Le problème',p.pb],["La solution",p.ap]].map((b,i)=>`<li><h2>${b[0]}</h2><p>${esc(b[1])}</p></li>`).join('')}</ol></div>
@@ -763,7 +782,7 @@ function project(p){const nx=P[(P.indexOf(p)+1)%P.length];
  <dl class="meta mt">${p.meta.map(m=>`<div><dt>${m[0]}</dt><dd>${esc(m[1])}</dd></div>`).join('')}</dl>
  <div class="built" id="v-built"><div class="s">Construit avec</div><ul class="chips">${p.sk.split(/[,.]\s*(?![^()]*\))/).filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="s" style="margin-top:8px">Dépôt privé, accès sur demande.</p></div>
  <a class="try nxt" href="#${nx.id}"><p class="s">Continuer</p><h2>Projet suivant : ${esc(nx.n)} <span aria-hidden="true">→</span></h2></a>${art(nx,'a',`href="#${nx.id}" aria-label="Projet suivant : ${esc(nx.n)}"`)}`;
- if($('#dT',view))$('#dT',view).textContent=DEMO[p.id]($('.demo',view));$$('.feat',view).forEach(F=>{const I=$('img',F),fb=$$('.feat-l button',F);fb.forEach(b=>b.onclick=()=>{fb.forEach(x=>x.setAttribute('aria-pressed',x===b));I.src=b.dataset.src;I.alt=b.dataset.alt;I.parentNode.classList.toggle('pt',b.dataset.p==='1')})});
+ if($('#dT',view))$('#dT',view).textContent=DEMO[p.id]($('.demo',view));$('#jmp',view).onclick=e=>{e.preventDefault();($('#v-demo',view)||$('#v-shots',view)).scrollIntoView({behavior:calm?'auto':'smooth',block:'start'})};$$('.feat',view).forEach(F=>{const I=$('img',F),fb=$$('.feat-l button',F);fb.forEach(b=>b.onclick=()=>{fb.forEach(x=>x.setAttribute('aria-pressed',x===b));I.src=b.dataset.src;I.alt=b.dataset.alt;I.parentNode.classList.toggle('pt',b.dataset.p==='1')})});
  reveal(view);
  sideNav([['#projets','← Projets'],['#','Le projet','','v-top']].concat(p.id==='radar'?[['#','Ce que ça fait','','v-shots'],['#','Michel','','d2']]:[],[['#','Démo','','v-demo']],[['#','Étude de cas','','v-cs0'],['#','Technos','','v-built']],P.filter(x=>x!==p).map(x=>['#'+x.id,x.n,'sub'])))}
 function route(){const h=location.hash.slice(1),p=byId(h);stops.forEach(f=>f());stops=[];
