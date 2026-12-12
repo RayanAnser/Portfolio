@@ -571,41 +571,41 @@ header nav a.cta:hover{color:#fff;background:var(--radar)}
 <script>
 {
 const P=[
-{id:'radar',how:["Mes messages et mes rendez-vous arrivent dans Radar.","Un premier modèle écarte spams et publicités.","Claude résume chaque message et rédige un brouillon de réponse.","Je relis, je valide : rien ne part sans moi."],n:'Radar',k:'Assistant personnel',ox:-3.9,cx:45.8,f:[261.6,329.6,392,523.3],m:'2026 · En production',
+{id:'radar',how:["Mes messages et mes rendez-vous arrivent dans Radar.","Un premier modèle écarte spams et publicités.","Radar résume chaque message et rédige un brouillon de réponse.","Je relis, je valide : rien ne part sans moi."],n:'Radar',k:'Assistant personnel',ox:-3.9,cx:45.8,f:[261.6,329.6,392,523.3],m:'2026 · En production',
  d:"Assistant qui prépare mes réponses, avec Michel, son compagnon vocal, sur ordinateur, bureau et téléphone.",
  st:['Radar prépare mes réponses.','Je valide.','Rien ne part sans moi.'],
- meta:[['Rôle','Conception et développement, seul, avec Claude Code en binôme'],['Période','Novembre à décembre 2026'],['Statut','En ligne sur Railway, 943 tests automatisés']],
- pb:"Des messages LinkedIn, des pistes de missions et des démarches restent sans réponse faute de temps, et les relances se perdent.",
- ap:"Le serveur reste l'orchestrateur. Claude n'est qu'une brique : un appel par message, un seul outil de sortie structurée, aucun outil d'action. Un modèle rapide écarte spams et publicités, le modèle principal rédige. Les règles de rédaction sont vérifiées en code après chaque génération, avec relance du modèle jusqu'à trois fois.",
- ch:"Laisser une IA écrire sans jamais envoyer à ma place. Un message n'entre en file qu'après « Valider et envoyer » puis « Confirmer l'envoi », avec l'empreinte SHA-256 du texte exact revérifiée avant l'envoi et un plafond de 5 envois par jour. Michel, le compagnon vocal, n'a aucun outil d'envoi, et un test le vérifie.",
- rs:"Compagnon vocal temps réel (WebRTC), pilotage par gestes et par regard calculé dans le navigateur (aucune image ne quitte l'appareil), résumé quotidien sur Telegram, coque de bureau Windows en Tauri.",
+ meta:[["Rôle", "Conception et développement, seul, avec Claude Code en binôme"], ["Période", "Novembre à décembre 2026"], ["Statut", "En ligne"]],
+ pb:"Messages LinkedIn, pistes de missions, démarches : tout s'accumule, les réponses tardent et les relances se perdent.",
+ ap:"Radar lit ce qui arrive, écarte le bruit et prépare une réponse pour chaque message qui compte. Il ne me reste qu'à relire et valider. Michel, son compagnon vocal, me fait le point à voix haute, où que je sois.",
+ ch:"Faire confiance à une IA sans lui laisser les clés. Radar écrit, mais n'envoie jamais à ma place : chaque message demande deux validations de ma part, avec un plafond de cinq envois par jour.",
+ rs:"Un assistant en ligne, disponible sur ordinateur, sur le bureau et au téléphone, qui m'envoie aussi un résumé chaque jour.",
  sk:"Python, FastAPI, SQLite, API Claude (Haiku et Sonnet), OpenAI Realtime, MediaPipe, Playwright, Tauri et Rust, Railway"},
 {id:'melio',how:["Je dépose une vidéo.","Gemini la regarde : ambiance, tempo, instruments.","Il en tire un prompt musical.","Le morceau est généré, prêt à télécharger."],n:'Melio',k:'Musique générée pour la vidéo',ox:-3.6,cx:41.7,f:[349.2,440,523.3,698.5],m:'2023–2025 · Produit',
  d:"Une musique originale générée pour chaque vidéo.",
  st:['Melio regarde la vidéo,','en déduit l\'ambiance','et compose la bande-son.'],
- meta:[['Rôle','Fondateur et Product Manager, développeur principal (191 commits) dans une équipe de 5'],['Période','2023 à 2025'],['Statut','Produit avec abonnements Stripe, plus de 250 pull requests fusionnées']],
+ meta:[["Rôle", "Fondateur et Product Manager, dans une équipe de 5"], ["Période", "2023 à 2025"], ["Statut", "Produit commercialisé par abonnement"]],
  pb:"Trouver une musique libre de droits qui colle vraiment à une vidéo prend des heures, et le résultat est rarement sur mesure.",
- ap:"L'utilisateur dépose une vidéo (ou une image, un PDF). Un worker Sidekiq l'envoie à Gemini avec une consigne qui impose un JSON strict : ambiance, tempo, instruments, prompt musical. Ce prompt part vers une API de génération musicale, et des titres existants sont recommandés en parallèle via Spotify.",
- ch:"Les API de génération musicale changent et tombent. Quatre fournisseurs ont été branchés (GoAPI, MusicAPI, Mureka, sunoapi.org) derrière la même interface, pour basculer par configuration.",
- rs:"Comptes, historique des analyses, régénération d'un morceau, abonnements et webhooks Stripe, front marketing sur Webflow.",
+ ap:"On dépose sa vidéo. Melio la regarde comme le ferait un monteur : ambiance, rythme, émotions. Il compose ensuite une musique originale qui lui correspond, prête à télécharger, et suggère des titres existants pour s'inspirer.",
+ ch:"Rester fiable quand la technologie bouge vite. Les services de génération musicale changent sans prévenir : Melio peut passer de l'un à l'autre sans que l'utilisateur s'en aperçoive.",
+ rs:"Un produit commercialisé par abonnement : 700 utilisateurs, 65 % de rétention d'un mois sur l'autre et un temps d'analyse réduit de 40 %.",
  sk:"Ruby on Rails 7, PostgreSQL, Sidekiq et Redis, Gemini, Suno, API Spotify, Stripe, Cloudinary, Webflow"},
 {id:'livesaga',how:["Le public choisit une péripétie, je la lance au Launchpad.","Whisper transcrit la voix, Gemini écrit le plan suivant.","L'image, la vidéo et la musique sont générées.","Le nouveau plan s'affiche sur l'écran de scène."],n:'LiveSaga',k:'Performance live',ox:-84.7,cx:8.3,f:[220,277.2,329.6,440],m:'2025 · Prototype de scène',
  d:"Une saga musicale et visuelle dirigée en direct au Launchpad.",
  st:['Une saga jouée en direct.','Le public choisit.','Je dirige au Launchpad.'],
  meta:[['Rôle','Conception et développement, seul'],['Période','2025'],['Statut','Prototype de performance']],
- pb:"Faire d'une IA générative un instrument de scène, jouable en temps réel, et non un outil de bureau.",
- ap:"Le Launchpad envoie ses messages par un pont OSC vers Rails. Des services enchaînent parole vers texte (Whisper), image (SDXL Lightning), vidéo (Wan 2.2) et musique, puis ActionCable pousse chaque nouveau plan à l'écran de scène.",
- ch:"Garder une continuité visuelle d'un plan à l'autre. La dernière image de la vidéo précédente est extraite avec ffmpeg, et Gemini écrit le plan suivant à partir de cette image et de la péripétie choisie.",
- rs:"Prototype complet de la chaîne. Un script d'analyse des pistes (tempo, tonalité par chromagramme, découpe en phrases et boucles) prépare la matière musicale, et la partition lumineuse se joue sur le Launchpad.",
+ pb:"L'IA générative reste un outil de bureau. Je voulais en faire un instrument de scène, qui se joue en direct devant un public.",
+ ap:"Le public choisit la suite de l'histoire, je la déclenche au Launchpad. En quelques instants, l'image, la vidéo et la musique du nouveau chapitre apparaissent sur l'écran de scène.",
+ ch:"Garder le fil de l'histoire. Chaque nouvelle scène repart de la dernière image de la précédente, pour que la saga reste cohérente d'un plan à l'autre.",
+ rs:"Un prototype complet de spectacle, de la voix du public à l'écran, où la lumière et la musique se jouent sur le même instrument.",
  sk:"Rails 7, ActionCable, OSC et MIDI, Python (mido, librosa), Whisper, SDXL Lightning, Wan 2.2, Gemini, ffmpeg"},
 {id:'neutra',how:["Les articles du jour arrivent de l'API GNews.","Un modèle de langue regroupe ceux qui parlent du même sujet.","Chaque source porte un score de bord politique.","Je vois, par sujet, la répartition gauche, centre, droite."],n:'Neutra',k:"Comparateur d'actualité",ox:-3.3,cx:-12.5,f:[196,246.9,293.7,392],m:'2025 · Prototype',
  d:"L'actualité regroupée par sujet, avec le bord des sources.",
  st:['Un sujet.','Plusieurs médias.','De quel bord ?'],
  meta:[['Rôle','Conception et développement, seul'],['Période','Décembre 2025'],['Statut','Prototype fonctionnel']],
- pb:"Sur un même sujet, on lit souvent un seul média sans savoir de quel côté il penche.",
- ap:"Les articles arrivent de l'API GNews. Les titres sont vectorisés par un modèle multilingue (MiniLM), normalisés, puis regroupés par clustering agglomératif en distance cosinus. Chaque source porte un score de biais de -1 à 1, agrégé par sujet.",
- ch:"Reconnaître le même événement titré différemment par chaque média. Les embeddings multilingues normalisés et un seuil de distance de 0,5 regroupent les variantes sans fixer le nombre de sujets à l'avance.",
- rs:"API FastAPI et front React : sujet principal, répartition gauche, centre, droite et curseur moyen pour chaque sujet.",
+ pb:"Sur un même sujet, on lit souvent un seul média, sans savoir de quel côté il penche.",
+ ap:"Neutra rassemble les articles qui parlent du même événement, même quand les titres diffèrent, et montre pour chaque sujet comment il est couvert à gauche, au centre et à droite.",
+ ch:"Reconnaître le même événement raconté avec des mots différents par chaque média, sans décider à l'avance du nombre de sujets du jour.",
+ rs:"Un prototype qui donne, pour chaque sujet, la répartition des sources et un curseur indiquant de quel côté penche la couverture.",
  sk:"FastAPI, SQLModel, sentence-transformers, scikit-learn, API GNews, React, Vite, Tailwind, Recharts"}
 ];
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -676,8 +676,8 @@ radar(d){
  function show(i){li.forEach((x,j)=>x.classList.toggle('pick',j===i));
   out.innerHTML=`<div class="box"><div class="draft"></div></div><ul class="checks"><li>Conditionnel, 5 phrases au plus</li><li>Aucun créneau proposé sans accord</li><li>Ni « remote » ni « télétravail »</li></ul><div class="tray"><button class="b" id="rV">Valider et envoyer</button><span class="s" style="margin-left:auto">Envois du jour : ${sent} sur 5</span></div>`;
   $('.draft',out).textContent=M[i].dr;
-  $('#rV',out).onclick=()=>{$('.tray',out).innerHTML=`<span class="s">Texte exact figé (empreinte SHA-256). Confirmer ?</span><button class="b" id="rC">Confirmer l'envoi</button><button class="b o" id="rX">Annuler</button>`;
-   $('#rC',out).onclick=()=>{sent++;$('.tray',out).innerHTML=`<span class="s">Placé dans la file d'envoi. Envois du jour : ${sent} sur 5. Le collecteur local l'enverra à son prochain passage.</span>`;tone(523,0,.2);tone(784,.12,.3)};
+  $('#rV',out).onclick=()=>{$('.tray',out).innerHTML=`<span class="s">Le texte est figé tel que vous l'avez lu. Confirmer ?</span><button class="b" id="rC">Confirmer l'envoi</button><button class="b o" id="rX">Annuler</button>`;
+   $('#rC',out).onclick=()=>{sent++;$('.tray',out).innerHTML=`<span class="s">Placé dans la file d'envoi. Envois du jour : ${sent} sur 5. Il partira au prochain passage.</span>`;tone(523,0,.2);tone(784,.12,.3)};
    $('#rX',out).onclick=()=>show(i)}}
  return 'Essayer : trier une boîte de réception'},
 melio(d){
@@ -689,7 +689,7 @@ melio(d){
   <label class="sr" for="swR">Part de la vidéo avec la musique de Melio</label><input type="range" id="swR" min="0" max="100" value="0"></div>
  <div class="eq" id="mEq" aria-hidden="true">${'<i></i>'.repeat(28)}</div>
  <div class="tray" style="margin-top:14px">${V.map((v,i)=>`<button class="b o" data-v="${i}" aria-pressed="${i===0}">${v[0]}</button>`).join('')}<span class="s" id="swS" style="margin-left:auto" aria-live="polite">Son coupé</span></div>
- <ol class="steps"><li class="done">La vidéo est envoyée</li><li class="done">Gemini la regarde</li><li class="done">Il en tire un prompt musical</li><li class="done">Le morceau est généré</li></ol>
+ <ol class="steps"><li class="done">La vidéo est envoyée</li><li class="done">L'IA la regarde</li><li class="done">Elle en déduit l'ambiance</li><li class="done">Le morceau est généré</li></ol>
  <p class="note">Vraies vidéos de démonstration de Melio : même image des deux côtés, la bande-son est celle composée pour la vidéo.</p>`;
  const w=$('#swp',d),v=$('video',d),r=$('#swR',d),eq=$$('#mEq i',d),S=$('#swS',d);
  function set(){const x=+r.value;w.style.setProperty('--x',x+'%');w.dataset.z=x===0?'1':'0';v.volume=Math.max(0,Math.min(1,(x-25)/50));v.muted=x<25;
@@ -707,7 +707,7 @@ livesaga(d){
   {n:'Rencontre',sky:['#00bfa5','#d8fff2'],sun:'#ffffff',hill:'#0b4a45',txt:"Une silhouette apparaît au sommet de la dune.",f:[261.6,329.6,392]},
   {n:'Trahison',sky:['#02080b','#0d3a44'],sun:'#00e5ff',hill:'#010506',txt:"Le compagnon de route détourne le regard. Le pacte est rompu.",f:[233.1,277.2,349.2]},
   {n:'Victoire',sky:['#2f7bff','#8cffd2'],sun:'#f4fffb',hill:'#0a2f6e',txt:"La cité s'illumine, le chœur reprend le thème principal.",f:[293.7,370,440]}];
- const steps=['Voix (Whisper)','Récit (Gemini)','Image (SDXL)','Vidéo (Wan 2.2)','Musique','Écran (ActionCable)'];
+ const steps=['Voix','Récit','Image','Vidéo','Musique','Écran'];
  d.innerHTML=`<div class="stage"><svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop id="s1" offset="0" stop-color="#020507"/><stop id="s2" offset="1" stop-color="#0c1f28"/></linearGradient></defs>
  <rect width="320" height="160" fill="url(#sk)"/><circle id="sun" cx="230" cy="70" r="22" fill="#1b3944"/><path id="h1" d="M0 160 L0 110 Q60 80 120 108 T240 100 T320 96 V160Z" fill="#071218" opacity=".8"/><path d="M0 160 L0 130 Q80 110 160 128 T320 120 V160Z" fill="#010304"/></svg>
  <div class="ov" id="sOv" aria-live="polite">En attente d'une péripétie…</div></div>
@@ -752,7 +752,7 @@ function MICHEL(d){
  d.innerHTML=`<div class="tray" role="group" aria-label="Appareil">${S.map((x,i)=>`<button class="b o" data-s="${i}" aria-pressed="${i===0}">${x.n}</button>`).join('')}</div>
  <div class="mx-stage" id="mxS" aria-live="polite"></div><p class="mx-fact" id="mxF"></p>
  <p class="s" style="margin:18px 0 8px">Dites quelque chose à Michel :</p><div class="tray">${Q.map((x,i)=>`<button class="b o" data-q="${i}">« ${esc(x[0])} »</button>`).join('')}</div>
- <p class="note">Démo simulée avec des réponses d'exemple. Le vrai Michel parle en temps réel (WebRTC) et partage la même mémoire sur les trois appareils. Il n'a aucun outil d'envoi.</p>`;
+ <p class="note">Démo simulée avec des réponses d'exemple. Le vrai Michel parle en temps réel et garde la même mémoire sur les trois appareils. Il ne peut rien envoyer à ma place.</p>`;
  const st=$('#mxS',d);
  function draw(go){
   const talk=`<div class="mx-talk"><span class="mx-orb${go?' go':''}"></span>${q<0?`<p class="mx-st">${s===2?'À l\'écoute · dites « Michel »':'Michel est prêt'}</p>`:`<p class="mx-q">« ${esc(Q[q][0])} »</p><p class="mx-a">${esc(Q[q][1](s))}</p>`}</div>`;
