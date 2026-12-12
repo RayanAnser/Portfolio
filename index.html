@@ -301,6 +301,16 @@ em,.st span:nth-child(2){font-family:'Instrument Serif',Georgia,serif;font-style
 .try{margin:clamp(40px,5vw,80px) 0 16px}
 .try h2{font-size:clamp(26px,3.4vw,48px)}
 @media(max-width:800px){.intro{grid-template-columns:minmax(0,1fr)}}
+
+/* v9 : repères plus visibles */
+.lab .s,.lab h2,.lab h3,.meta dt,header nav a,.how,.try .s,.built>.s,.xr .s,.back,.side a{font-size:13px;color:#4a4a4a}
+.lab{margin-bottom:10px;padding-top:8px}
+.unit>.lab h2{font-weight:500;color:var(--ink)}
+.nxt{display:block;text-decoration:none;border-top:1px solid var(--ink);padding-top:clamp(28px,4vw,56px)}
+.nxt h2 span{display:inline-block;transition:translate .25s}
+.nxt:hover h2 span{translate:.25em 0}
+.more{display:inline-block;margin-left:.6em;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:.2em;white-space:nowrap}
+.cap{font-size:17px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;translate:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -428,7 +438,7 @@ function tone(f,t=0,d=.5,type='triangle',v=.12){const a=actx();if(!a)return;cons
 
 /* panels */
 const art=(p,tag,attr)=>`<${tag} class="panel" ${attr} style="--c:var(--${p.id});--cx:${p.cx}cqw;--fs:${Math.min(28,150/p.n.length).toFixed(1)}cqw"><span class="c"></span><span class="w" aria-hidden="true">${esc(p.n)}</span></${tag}>`;
-$('#projets').innerHTML=P.map(p=>`<section class="unit" id="p-${p.id}"><div class="lab"><h2>${esc(p.n)}</h2><span class="s">${esc(p.m)}</span></div>${art(p,'a',`href="#${p.id}" aria-label="${esc(p.n)} : ouvrir le projet et sa démo"`)}<p class="cap">${esc(p.d)}</p></section>`).join('');
+$('#projets').innerHTML=P.map(p=>`<section class="unit" id="p-${p.id}"><div class="lab"><h2>${esc(p.n)}</h2><span class="s">${esc(p.m)}</span></div>${art(p,'a',`href="#${p.id}" aria-label="${esc(p.n)} : ouvrir le projet et sa démo"`)}<p class="cap">${esc(p.d)} <a class="more" href="#${p.id}">Voir le projet et sa démo <span aria-hidden="true">→</span></a></p></section>`).join('');
 
 /* the circle follows the pointer */
 if(!calm&&matchMedia('(hover:hover)').matches)document.addEventListener('pointermove',e=>{const pn=e.target.closest?.('.panel');
@@ -592,7 +602,7 @@ function project(p){const nx=P[(P.indexOf(p)+1)%P.length];
  <div class="try" id="v-demo"><p class="s">Démo interactive</p><h2 id="dT"></h2></div><section class="demo" aria-labelledby="dT"></section>${p.id==='radar'?'<div class="try" id="v-shots"><p class="s">Captures de l\'application</p><h2>L\'interface, en vrai</h2></div><div class="shots" tabindex="0" aria-label="Captures d\'écran de Radar, à faire défiler"><figure><img src="assets/radar-semaine.jpg" width="1440" height="900" loading="lazy" alt="Radar sur ordinateur : la semaine en trois lignes Santé, Perso, Pro, la liste À faire maintenant et les chantiers"><figcaption><b>La semaine d\'un coup d\'œil.</b> Rendez-vous santé, perso et pro sur sept jours, et ce qui attend une réponse.</figcaption></figure><figure><img src="assets/radar-travail.jpg" width="1440" height="900" loading="lazy" alt="Radar, page Travail : trois messages à répondre avec un résumé et un statut pour chacun"><figcaption><b>Travail.</b> Chaque conversation arrive résumée, avec un verdict et un brouillon prêt à relire.</figcaption></figure><figure><img src="assets/radar-accueil.jpg" width="1440" height="900" loading="lazy" alt="Radar, accueil : raccourcis, résumé du jour et carte blanche pour coller un texte"><figcaption><b>Carte blanche.</b> On colle une confirmation ou on écrit « dentiste jeudi 15 h » : Radar classe et range.</figcaption></figure><figure class="ph1"><img src="assets/radar-mobile.jpg" width="780" height="1688" loading="lazy" alt="Radar sur téléphone"><figcaption><b>Téléphone.</b> La même page, pensée pour le pouce.</figcaption></figure><figure class="ph1"><img src="assets/radar-borne.jpg" width="780" height="1688" loading="lazy" alt="Radar en mode borne : une grande orbe et la consigne Touche l\'orbe pour que Michel écoute"><figcaption><b>Borne.</b> Le téléphone posé devient Michel : une orbe, la voix.</figcaption></figure></div><p class="note" style="padding-inline:max(8px,2.4vw)">Captures de la vraie application lancée en local, avec des données d\'exemple.</p><div class="try"><p class="s">Partout avec moi</p><h2 id="dT2">Michel, le compagnon vocal, sur trois appareils</h2></div><section class="demo" id="d2" aria-labelledby="dT2"></section>':''}
  <div class="try" id="v-cs0"><p class="s">Étude de cas</p><h2>Comment c'est construit</h2></div><ol class="cs" id="v-cs">${[['Le problème',p.pb],["L'approche",p.ap],['Le défi',p.ch],['Le résultat',p.rs]].map((b,i)=>`<li><span class="num" aria-hidden="true">0${i+1}</span><h2>${b[0]}</h2><p>${esc(b[1])}</p></li>`).join('')}</ol>
  <div class="built" id="v-built"><div class="s">Construit avec</div><ul class="chips">${p.sk.split(/[,.]\s*(?![^()]*\))/).filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="s" style="margin-top:8px">Dépôt privé, accès sur demande.</p></div>
- <div class="lab"><span class="s">Projet suivant</span><span class="s">${esc(nx.n)}</span></div>${art(nx,'a',`href="#${nx.id}" aria-label="Projet suivant : ${esc(nx.n)}"`)}`;
+ <a class="try nxt" href="#${nx.id}"><p class="s">Continuer</p><h2>Projet suivant : ${esc(nx.n)} <span aria-hidden="true">→</span></h2></a>${art(nx,'a',`href="#${nx.id}" aria-label="Projet suivant : ${esc(nx.n)}"`)}`;
  $('#dT',view).textContent=DEMO[p.id]($('.demo',view));if(p.id==='radar')MICHEL($('#d2',view));reveal(view);
  sideNav([['#projets','← Projets'],['#','Le projet','','v-top'],['#','Démo','','v-demo']].concat(p.id==='radar'?[['#','Interface','','v-shots'],['#','Michel','','d2']]:[],[['#','Étude de cas','','v-cs0'],['#','Technos','','v-built']],P.filter(x=>x!==p).map(x=>['#'+x.id,x.n,'sub'])))}
 function route(){const h=location.hash.slice(1),p=byId(h);stops.forEach(f=>f());stops=[];
