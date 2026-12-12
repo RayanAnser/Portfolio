@@ -121,7 +121,7 @@ main{max-width:992px;margin:0 auto;padding:24px 16px 96px}
 
 /* demos */
 .demo{background:#fff;padding:clamp(16px,3.2vw,30px)}
-.b{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:#000;color:#fff;font-weight:500;font-size:15px}
+.b{display:inline-flex;align-items:center;min-height:44px;padding:6px 18px;text-align:left;background:#000;color:#fff;font-weight:500;font-size:15px}
 .b:hover{background:#333}
 .b.o{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px #c9c9c9}
 .b.o:hover{box-shadow:inset 0 0 0 1px var(--ink)}
@@ -177,6 +177,29 @@ pre.json{font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:0;white-spac
 .cur{position:relative;height:14px;margin-top:4px}
 .cur i{position:absolute;top:0;width:0;height:0;border:7px solid transparent;border-bottom-color:#000;translate:-7px 0;transition:left .3s}
 .legend{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+/* michel partout */
+.mx-stage{background:var(--soft);min-height:340px;display:grid;place-items:center;padding:24px 16px;margin:14px 0}
+.mx-win{width:min(100%,580px);background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px #d6d6d6,0 24px 40px -24px rgba(0,0,0,.3)}
+.mx-bar{display:flex;gap:5px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line);font-size:11px;color:var(--mute)}
+.mx-bar i{width:8px;height:8px;border-radius:50%;background:#d0d0d0}.mx-bar span{margin-left:8px}
+.mx-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:200px}
+.mx-todo{padding:12px 14px;font-size:13px}
+.mx-todo li{padding:7px 0;border-bottom:1px solid var(--line)}
+.mx-todo li.new{font-weight:500}.mx-todo li.new:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--radar);margin-right:6px}
+.mx-todo .h{color:var(--mute);border:0;padding-top:0}
+.mx-talk{background:var(--night);color:#fff;padding:16px;display:flex;flex-direction:column;gap:8px;font-size:13px;line-height:1.4;align-items:flex-start}
+.mx-orb{flex:none;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#9cc6ff,var(--radar) 58%,#0b2f7a)}
+.mx-orb.go{animation:mxp .9s ease-out 2}
+@keyframes mxp{from{box-shadow:0 0 0 0 rgba(47,123,255,.6)}to{box-shadow:0 0 0 20px rgba(47,123,255,0)}}
+.mx-q{color:#9fb4bd}.mx-a{font-size:14px}.mx-st{font-size:11px;color:#9fb4bd}
+.mx-desk{width:min(100%,580px);aspect-ratio:16/9;min-height:260px;background:linear-gradient(160deg,#1b4a6b,#06141a);border-radius:8px;position:relative;overflow:hidden;box-shadow:0 24px 40px -24px rgba(0,0,0,.3)}
+.mx-desk:before{content:"";position:absolute;left:18px;top:18px;width:38%;height:46%;border-radius:6px;background:rgba(255,255,255,.1)}
+.mx-desk:after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;background:rgba(255,255,255,.14)}
+.mx-desk .mx-talk{position:absolute;right:14px;bottom:34px;width:min(240px,70%);border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.12)}
+.mx-phone{width:190px;aspect-ratio:9/17;background:#000;border-radius:26px;display:grid;box-shadow:0 0 0 5px #1c1c1c,0 24px 40px -20px rgba(0,0,0,.45)}
+.mx-phone .mx-talk{background:none;align-items:center;justify-content:center;text-align:center}
+.mx-phone .mx-orb{width:84px;height:84px;margin-bottom:6px}
+.mx-fact{max-width:40em}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -251,7 +274,7 @@ pre.json{font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:0;white-spac
 {
 const P=[
 {id:'radar',n:'Radar',k:'Assistant personnel',ox:-3.9,cx:45.8,f:[261.6,329.6,392,523.3],m:'2026 · En production',
- d:"Assistant qui prépare mes réponses. Il prépare, je valide.",
+ d:"Assistant qui prépare mes réponses, avec Michel, son compagnon vocal, sur ordinateur, bureau et téléphone.",
  st:['Radar prépare mes réponses.','Je valide.','Rien ne part sans moi.'],
  meta:[['Rôle','Conception et développement, seul, avec Claude Code en binôme'],['Période','Novembre à décembre 2026'],['Statut','En ligne sur Railway, 943 tests automatisés']],
  pb:"Des messages LinkedIn, des pistes de missions et des démarches restent sans réponse faute de temps, et les relances se perdent.",
@@ -418,6 +441,31 @@ neutra(d){
  return 'Essayer : un sujet, plusieurs bords'}
 };
 
+function MICHEL(d){
+ const S=[
+  {n:'Ordinateur',f:"La page complète dans le navigateur. Michel s'ouvre en panneau à côté de ce que je fais, à la voix ou au clic."},
+  {n:'Bureau',f:"Une petite orbe Windows (coque Tauri), toujours au-dessus des fenêtres et déplaçable. Le mot « Michel » ou Ctrl+Alt+M la réveille, et elle peut confier une tâche à l'agent du PC."},
+  {n:'Borne',f:"Un téléphone posé sur le bureau : plein écran, à l'écoute en continu. Les actions sur l'ordinateur et les sujets sensibles y sont refusés."}];
+ const Q=[
+  ["Qu'est-ce que j'ai à faire cette semaine ?",()=>"Trois points : répondre à Claire, relancer Thomas, et ton rendez-vous de jeudi."],
+  ["Ajoute un rendez-vous vendredi à 10 h.",()=>"C'est noté : vendredi, 10 h."],
+  ["Ouvre le Bloc-notes.",s=>s===2?"Pas depuis la borne : ça, c'est sur l'ordinateur.":s===1?"Ouvert.":"Je passe l'ordre à l'agent du PC."],
+  ["Envoie ce message.",()=>"Je n'envoie jamais rien. Le brouillon t'attend : c'est toi qui valides."]];
+ let s=0,q=-1,add=false;
+ d.innerHTML=`<div class="tray" role="group" aria-label="Appareil">${S.map((x,i)=>`<button class="b o" data-s="${i}" aria-pressed="${i===0}">${x.n}</button>`).join('')}</div>
+ <div class="mx-stage" id="mxS" aria-live="polite"></div><p class="mx-fact" id="mxF"></p>
+ <p class="s" style="margin:18px 0 8px">Dites quelque chose à Michel :</p><div class="tray">${Q.map((x,i)=>`<button class="b o" data-q="${i}">« ${esc(x[0])} »</button>`).join('')}</div>
+ <p class="note">Démo simulée avec des réponses d'exemple. Le vrai Michel parle en temps réel (WebRTC) et partage la même mémoire sur les trois appareils. Il n'a aucun outil d'envoi.</p>`;
+ const st=$('#mxS',d);
+ function draw(go){
+  const talk=`<div class="mx-talk"><span class="mx-orb${go?' go':''}"></span>${q<0?`<p class="mx-st">${s===2?'À l\'écoute · dites « Michel »':'Michel est prêt'}</p>`:`<p class="mx-q">« ${esc(Q[q][0])} »</p><p class="mx-a">${esc(Q[q][1](s))}</p>`}</div>`;
+  st.innerHTML=s===0?`<div class="mx-win"><div class="mx-bar"><i></i><i></i><i></i><span>Radar · Accueil</span></div><div class="mx-body"><ul class="mx-todo"><li class="h">À faire</li><li>Répondre à Claire</li><li>Relancer Thomas</li><li>Rendez-vous jeudi, 14 h</li>${add?'<li class="new">Rendez-vous vendredi, 10 h</li>':''}</ul>${talk}</div></div>`
+   :s===1?`<div class="mx-desk">${talk}</div>`:`<div class="mx-phone">${talk}</div>`;
+  $('#mxF',d).textContent=S[s].f}
+ $$('[data-s]',d).forEach(b=>b.onclick=()=>{s=+b.dataset.s;$$('[data-s]',d).forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+ $$('[data-q]',d).forEach(b=>b.onclick=()=>{q=+b.dataset.q;if(q===1)add=true;draw(1);tone(392,0,.18,'sine',.06);tone(523.3,.14,.3,'sine',.06)});
+ draw()}
+
 /* ---------- views ---------- */
 const home=$('#home'),view=$('#view');let homeY=0;
 function project(p){const nx=P[(P.indexOf(p)+1)%P.length];
@@ -427,10 +475,10 @@ function project(p){const nx=P[(P.indexOf(p)+1)%P.length];
  <h1 class="st">${p.st.map(l=>`<span>${esc(l)}</span>`).join('')}</h1>
  <dl class="meta">${p.meta.map(m=>`<div><dt>${m[0]}</dt><dd>${esc(m[1])}</dd></div>`).join('')}</dl>
  <div class="cs">${[['Le problème',p.pb],["L'approche",p.ap],['Le défi',p.ch],['Le résultat',p.rs]].map(b=>`<div><h2>${b[0]}</h2><p>${esc(b[1])}</p></div>`).join('')}</div>
- <div class="lab"><h2 id="dT"></h2></div><section class="demo" aria-labelledby="dT"></section>
+ <div class="lab"><h2 id="dT"></h2></div><section class="demo" aria-labelledby="dT"></section>${p.id==='radar'?'<div class="lab" style="margin-top:40px"><h2 id="dT2">Michel, le compagnon vocal, sur trois appareils</h2></div><section class="demo" id="d2" aria-labelledby="dT2"></section>':''}
  <div class="built"><div class="s" style="margin-bottom:4px">Construit avec</div><p>${esc(p.sk)}</p><p class="s" style="margin-top:8px">Dépôt privé, accès sur demande.</p></div>
  <div class="lab"><span class="s">Projet suivant</span><span class="s">${esc(nx.n)}</span></div>${art(nx,'a',`href="#${nx.id}" aria-label="Projet suivant : ${esc(nx.n)}"`)}`;
- $('#dT',view).textContent=DEMO[p.id]($('.demo',view))}
+ $('#dT',view).textContent=DEMO[p.id]($('.demo',view));if(p.id==='radar')MICHEL($('#d2',view))}
 function route(){const h=location.hash.slice(1),p=byId(h);stops.forEach(f=>f());stops=[];
  if(p){if(!home.hidden)homeY=scrollY;home.hidden=true;view.hidden=false;project(p);scrollTo({top:0,behavior:'instant'});document.title=p.n+', Rayan Anser'}
  else{const back=home.hidden;home.hidden=false;view.hidden=true;view.innerHTML='';document.title='Rayan Anser, projets';
