@@ -440,6 +440,19 @@ header nav a.cta:hover{color:#fff;background:var(--radar)}
 .pin .more:hover,header nav a.cta:hover{background:var(--ink);box-shadow:0 0 0 3px var(--radar)}
 .hint:before{background:var(--ink)}
 .rig:before{background:radial-gradient(circle at 22% 78%,var(--livesaga),transparent 46%),radial-gradient(circle at 80% 62%,var(--radar),transparent 46%),radial-gradient(circle at 30% 40%,var(--melio),transparent 46%),radial-gradient(circle at 75% 95%,var(--neutra),transparent 46%);opacity:.26}
+/* v20 : barre fine de navigation, un rond par projet */
+.rail{position:fixed;left:10px;top:50%;translate:0 -50%;z-index:9;display:none;flex-direction:column;align-items:center;gap:6px;padding:8px 0}
+.rail:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:#cfcfcf;z-index:-1}
+.rail a{position:relative;display:grid;place-items:center;width:26px;height:26px;text-decoration:none;color:var(--ink)}
+.rail a i{display:block;font-style:normal;border-radius:50%;transition:scale .2s,box-shadow .2s}
+.rail .dot i{width:11px;height:11px;background:var(--c);box-shadow:0 0 0 1px rgba(0,0,0,.35),0 0 0 4px #fff}
+.rail .hm i{width:22px;height:22px;display:grid;place-items:center;font-size:12px;line-height:1;background:#fff;box-shadow:0 0 0 1px var(--ink)}
+.rail .hm{margin-bottom:6px}
+.rail a:hover i,.rail a:focus-visible i{scale:1.35}
+.rail .dot.on i{scale:1.5;box-shadow:0 0 0 1.5px var(--ink),0 0 0 4px #fff}
+.rail a span{position:absolute;left:calc(100% + 6px);top:50%;translate:-4px -50%;padding:5px 10px;border-radius:99px;background:var(--ink);color:#fff;font-size:12.5px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,translate .15s}
+.rail a:hover span,.rail a:focus-visible span{opacity:1;translate:0 -50%}
+@media(min-width:900px){.rail{display:flex}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;translate:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -455,7 +468,7 @@ header nav a.cta:hover{color:#fff;background:var(--radar)}
   </nav>
 </header>
 <div class="ruler" aria-hidden="true"><i id="rI"></i></div>
-<nav class="side" id="side" aria-label="Sections de la page"></nav>
+<nav class="rail" id="side" aria-label="Accueil et projets"></nav>
 
 <main>
 <div id="home">
@@ -568,6 +581,7 @@ function tone(f,t=0,d=.5,type='triangle',v=.12){const a=actx();if(!a)return;cons
 
 /* panels */
 const art=(p,tag,attr)=>`<${tag} class="panel" ${attr} style="--c:var(--${p.id});--cx:${p.cx}cqw;--fs:${Math.min(28,150/p.n.length).toFixed(1)}cqw"><span class="c"></span><span class="w" aria-hidden="true">${esc(p.n)}</span></${tag}>`;
+P.unshift(P.splice(P.findIndex(p=>p.id==='melio'),1)[0]);
 $('#projets').innerHTML=P.map((p,k)=>`<section class="unit proj" id="p-${p.id}"><div class="lab"><h2>Projet 0${k+1} · ${esc(p.n)}</h2><span class="s">${esc(p.m)}</span></div><div class="pin"><p class="cap">${esc(p.d)}</p><a class="more" href="#${p.id}">Voir le projet et sa démo <span aria-hidden="true">→</span></a></div>${art(p,'a',`href="#${p.id}" aria-label="${esc(p.n)} : ouvrir le projet et sa démo"`)}</section>`).join('');
 
 /* the circle follows the pointer */
@@ -576,7 +590,6 @@ if(!calm&&matchMedia('(hover:hover)').matches)document.addEventListener('pointer
  const c=pn&&$('.c',pn);if(!c)return;const r=pn.getBoundingClientRect();
  c.style.translate=`${e.clientX-r.left-c.offsetLeft-c.offsetWidth/2}px ${e.clientY-r.top-c.offsetTop-c.offsetHeight/2}px`});
 
-P.unshift(P.splice(P.findIndex(p=>p.id==='melio'),1)[0]);
 /* launchpad */
 const X=[{id:'converteo',n:'Converteo',k:'Data x IA · depuis 2026',f:[261.6,392,523.3,659.3],r:0,c:0,h:4},{id:'xmelio',n:'Melio',pn:'Melio, fondateur',k:'Fondateur · 2023 à 2025',f:[349.2,523.3,698.5],r:0,c:4,h:2},{id:'jellysmack',n:'Jellysmack',k:'Production · 2020 à 2022',f:[196,293.7,392],r:2,c:4,h:2}].map(x=>({...x,x:1}));
 const B=X.concat(P.map((p,k)=>({...p,r:4+(k>>1)*2,c:k%2*4,h:2})));
@@ -711,12 +724,16 @@ function MICHEL(d){
 
 /* side nav */
 const side=$('#side');let spy=null;
-function sideNav(items){side.innerHTML=items.map(i=>`<a href="${i[0]}" class="${i[2]||''}">${esc(i[1])}</a>`).join('');if(spy)spy.disconnect();
- const L=$$('a',side).map(a=>[a,a.dataset.t?document.getElementById(a.dataset.t):null]);
- items.forEach((i,k)=>{L[k][1]=i[3]?document.getElementById(i[3]):null});
+function sideNav(){if(spy)spy.disconnect();const cur=(P.find(p=>'#'+p.id===location.hash)||{}).id;
+ side.innerHTML=`<a class="hm" href="#accueil" aria-label="Retour à l'accueil"><i aria-hidden="true">↑</i><span>Accueil</span></a>`+P.map(p=>`<a class="dot${p.id===cur?' on':''}" style="--c:var(--${p.id})" href="#${p.id}" data-id="${p.id}" aria-label="${esc(p.n)}"><i aria-hidden="true"></i><span>${esc(p.n)}</span></a>`).join('');
+ const go=(el)=>el.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});
+ if(cur)return;
+ $('.hm',side).addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:calm?'auto':'smooth'})});
+ const L=$$('.dot',side).map(a=>[a,document.getElementById('p-'+a.dataset.id)]);
+ L.forEach(([a,el])=>a.addEventListener('click',e=>{if(el){e.preventDefault();go(el)}}));
  if(!('IntersectionObserver' in window))return;
- spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)L.forEach(([a,el])=>a.classList.toggle('on',el===e.target))}),{rootMargin:'-40% 0px -55% 0px'});
- L.forEach(([a,el])=>{if(el){spy.observe(el);a.addEventListener('click',ev=>{ev.preventDefault();el.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'})})}})}
+ spy=new IntersectionObserver(es=>es.forEach(e=>{const a=L.find(x=>x[1]===e.target);if(a)a[0].classList.toggle('on',e.isIntersecting)}),{rootMargin:'-45% 0px -45% 0px'});
+ L.forEach(([a,el])=>el&&spy.observe(el))}
 const homeNav=()=>sideNav([['#accueil','Accueil','','accueil'],['#experiences','Parcours','','experiences']].concat(P.map(p=>['#p-'+p.id,p.n,'sub','p-'+p.id]),[['#contact','Contact','','contact']]));
 /* reveal on scroll */
 const io=calm||!('IntersectionObserver' in window)?null:new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -7% 0px'});
@@ -741,7 +758,7 @@ function project(p){const nx=P[(P.indexOf(p)+1)%P.length];
  sideNav([['#projets','← Projets'],['#','Le projet','','v-top']].concat(p.id==='radar'?[['#','Ce que ça fait','','v-shots'],['#','Michel','','d2']]:[],[['#','Démo','','v-demo']],[['#','Étude de cas','','v-cs0'],['#','Technos','','v-built']],P.filter(x=>x!==p).map(x=>['#'+x.id,x.n,'sub'])))}
 function route(){const h=location.hash.slice(1),p=byId(h);stops.forEach(f=>f());stops=[];
  if(p){if(!home.hidden)homeY=scrollY;home.hidden=true;view.hidden=false;project(p);scrollTo({top:0,behavior:'instant'});document.title=p.n+', Rayan Anser'}
- else{const back=home.hidden;home.hidden=false;view.hidden=true;view.innerHTML='';if(back)homeNav();document.title='Rayan Anser, projets';
+ else{const back=home.hidden;home.hidden=false;view.hidden=true;view.innerHTML='';if(back)homeNav();document.title='Rayan Anser · Consultant Data x IA, product builder';
   const t=h&&h!=='projets'&&document.getElementById(h);
   if(t)t.scrollIntoView({block:'start'});else if(h==='projets'){if(back)scrollTo({top:homeY,behavior:'instant'});else $('#projets').scrollIntoView()}else if(back)scrollTo({top:0,behavior:'instant'})}
  onScroll()}
