@@ -430,6 +430,12 @@ header nav a.cta:hover{color:#fff;background:var(--radar)}
 .feat-v img{display:block;max-width:100%;max-height:min(56vh,560px);width:auto;height:auto;box-shadow:0 0 0 1px #d9d9d9,0 24px 48px -24px rgba(6,20,26,.35);border-radius:8px}
 .feat-v.pt img{border-radius:22px;box-shadow:0 0 0 6px #111}
 @media(max-width:800px){.feat{grid-template-columns:minmax(0,1fr)}.feat-v{border-left:0;border-top:1px solid var(--ink);min-height:0;order:2}.feat-l button{min-height:52px}}
+/* v18 : lisibilité des projets, texte au-dessus du visuel */
+.unit.proj{margin-top:clamp(72px,9vw,140px)}
+.pin{display:flex;align-items:end;justify-content:space-between;gap:16px 40px;flex-wrap:wrap;padding:6px max(8px,2.4vw) clamp(16px,1.8vw,26px)}
+.pin .cap{margin:0;padding:0;max-width:26em;font-family:var(--disp);font-weight:500;font-size:clamp(22px,2.5vw,38px);line-height:1.12;letter-spacing:-.025em;color:var(--ink)}
+.pin .more{margin:0;flex:none;display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:99px;background:var(--ink);color:#fff;text-decoration:none;font-size:15px}
+.pin .more:hover{background:var(--radar)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;translate:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -558,7 +564,7 @@ function tone(f,t=0,d=.5,type='triangle',v=.12){const a=actx();if(!a)return;cons
 
 /* panels */
 const art=(p,tag,attr)=>`<${tag} class="panel" ${attr} style="--c:var(--${p.id});--cx:${p.cx}cqw;--fs:${Math.min(28,150/p.n.length).toFixed(1)}cqw"><span class="c"></span><span class="w" aria-hidden="true">${esc(p.n)}</span></${tag}>`;
-$('#projets').innerHTML=P.map(p=>`<section class="unit" id="p-${p.id}"><div class="lab"><h2>${esc(p.n)}</h2><span class="s">${esc(p.m)}</span></div>${art(p,'a',`href="#${p.id}" aria-label="${esc(p.n)} : ouvrir le projet et sa démo"`)}<p class="cap">${esc(p.d)} <a class="more" href="#${p.id}">Voir le projet et sa démo <span aria-hidden="true">→</span></a></p></section>`).join('');
+$('#projets').innerHTML=P.map((p,k)=>`<section class="unit proj" id="p-${p.id}"><div class="lab"><h2>Projet 0${k+1} · ${esc(p.n)}</h2><span class="s">${esc(p.m)}</span></div><div class="pin"><p class="cap">${esc(p.d)}</p><a class="more" href="#${p.id}">Voir le projet et sa démo <span aria-hidden="true">→</span></a></div>${art(p,'a',`href="#${p.id}" aria-label="${esc(p.n)} : ouvrir le projet et sa démo"`)}</section>`).join('');
 
 /* the circle follows the pointer */
 if(!calm&&matchMedia('(hover:hover)').matches)document.addEventListener('pointermove',e=>{const pn=e.target.closest?.('.panel');
