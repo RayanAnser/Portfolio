@@ -441,7 +441,7 @@ header nav a.cta:hover{color:#fff;background:var(--radar)}
 .hint:before{background:var(--ink)}
 .rig:before{background:radial-gradient(circle at 22% 78%,var(--livesaga),transparent 46%),radial-gradient(circle at 80% 62%,var(--radar),transparent 46%),radial-gradient(circle at 30% 40%,var(--melio),transparent 46%),radial-gradient(circle at 75% 95%,var(--neutra),transparent 46%);opacity:.26}
 /* v20 : barre fine de navigation, un rond par projet */
-.rail{position:fixed;left:10px;top:50%;translate:0 -50%;z-index:9;display:none;flex-direction:column;align-items:center;gap:6px;padding:8px 0}
+.rail{position:fixed;left:4px;top:50%;translate:0 -50%;z-index:9;display:none;flex-direction:column;align-items:center;gap:6px;padding:8px 0}
 .rail:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:#cfcfcf;z-index:-1}
 .rail a{position:relative;display:grid;place-items:center;width:26px;height:26px;text-decoration:none;color:var(--ink)}
 .rail a i{display:block;font-style:normal;border-radius:50%;transition:scale .2s,box-shadow .2s}
@@ -478,6 +478,19 @@ header nav a.cta:hover{color:#fff;background:var(--radar)}
 .intro .cs li:nth-last-child(-n+2){border-bottom:0!important}
 @media(max-width:1000px){.intro{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.intro .cs{grid-template-columns:minmax(0,1fr)}.intro .cs li:nth-child(n){border-right:0!important;padding-left:0!important;border-bottom:1px solid var(--line)!important}.intro .cs li:nth-child(n):last-child{border-bottom:0!important}}
+/* v24 : phrase, problème et solution dans le même bloc */
+.intro{border:1px solid var(--ink);margin-inline:max(8px,2.4vw);padding:0!important;gap:0;align-items:stretch}
+.intro .st{padding:clamp(20px,2.6vw,40px);align-self:center}
+.intro .cs{grid-template-columns:minmax(0,1fr);border:0;border-left:1px solid var(--ink)}
+.intro .cs li:nth-child(n){padding:clamp(16px,1.8vw,26px) clamp(18px,2vw,30px)!important;border-right:0!important;border-bottom:1px solid var(--ink)!important}
+.intro .cs li:nth-child(n):last-child{border-bottom:0!important;background:color-mix(in srgb,var(--c) 22%,#fff)}
+.intro .cs h2{font-family:var(--mono);text-transform:uppercase;letter-spacing:.05em;font-size:13px;color:#4a4a4a;margin:0 0 8px;font-weight:400}
+.intro .cs p{font-size:clamp(15px,1.15vw,17.5px);color:var(--ink)}
+.cs.cs2{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:clamp(40px,6vw,88px)}
+.cs.cs2 li:last-child{border-right:0}
+.meta.mt{margin-top:clamp(24px,3vw,44px)}
+@media(max-width:1000px){.intro .cs{border-left:0;border-top:1px solid var(--ink)}}
+@media(max-width:600px){.cs.cs2{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;translate:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -773,9 +786,10 @@ function project(p){const nx=P[(P.indexOf(p)+1)%P.length];
  view.innerHTML=`<a class="back" href="#projets">← Tous les projets</a>
  <div class="lab"><span class="s">${esc(p.n)}</span><span class="s">${esc(p.m)}</span></div>${art(p,'div','aria-hidden="true"').replace('class="panel"','class="panel ph"')}
  <div class="intro"><h1 class="st" id="v-top">${p.st.map(l=>`<span>${esc(l)}</span>`).join('')}</h1>
- <ol class="cs" id="v-cs">${[['Le problème',p.pb],["L'approche",p.ap],['Le défi',p.ch],['Le résultat',p.rs]].map((b,i)=>`<li><span class="num" aria-hidden="true">0${i+1}</span><h2>${b[0]}</h2><p>${esc(b[1])}</p></li>`).join('')}</ol></div>
+ <ol class="cs" id="v-cs">${[['Le problème',p.pb],["La solution",p.ap]].map((b,i)=>`<li><h2>${b[0]}</h2><p>${esc(b[1])}</p></li>`).join('')}</ol></div>
  ${p.id==='radar'?'<div class="try" id="v-shots"><p class="s">Ce que fait Radar</p><h2>Il prépare, je valide</h2></div><div class="feat"><ol class="feat-l"><li><button type="button" data-f="0" data-src="assets/radar-travail.jpg" data-alt="Radar, page Travail : messages résumés avec un statut pour chacun" data-p="0" aria-pressed="true"><span class="n">01</span><b>Il trie mes messages</b><span class="d">Chaque conversation arrive résumée, avec un verdict et un brouillon de réponse. Rien ne part sans ma validation.</span></button></li><li><button type="button" data-f="1" data-src="assets/radar-semaine.jpg" data-alt="Radar : la semaine en trois lignes Santé, Perso, Pro" data-p="0" aria-pressed="false"><span class="n">02</span><b>Il tient ma semaine</b><span class="d">Rendez-vous santé, perso et pro sur sept jours, et la liste de ce qui attend une réponse.</span></button></li><li><button type="button" data-f="2" data-src="assets/radar-accueil.jpg" data-alt="Radar, accueil : raccourcis, résumé du jour et carte blanche" data-p="0" aria-pressed="false"><span class="n">03</span><b>Il range ce que je lui donne</b><span class="d">Je colle une confirmation ou j\'écris « dentiste jeudi 15 h » : il comprend, classe et range.</span></button></li><li><button type="button" data-f="3" data-src="assets/radar-mobile.jpg" data-alt="Radar sur téléphone" data-p="1" aria-pressed="false"><span class="n">04</span><b>Il me suit sur le téléphone</b><span class="d">La même application, pensée pour le pouce.</span></button></li><li><button type="button" data-f="4" data-src="assets/radar-borne.jpg" data-alt="Radar en mode borne : une grande orbe" data-p="1" aria-pressed="false"><span class="n">05</span><b>Il m\'écoute : Michel</b><span class="d">Le téléphone posé devient une borne. Une orbe, la voix, et Michel répond.</span></button></li></ol><figure class="feat-v"><img id="featI" src="assets/radar-travail.jpg" alt="Radar, page Travail : messages résumés avec un statut pour chacun"><figcaption class="s">Vraie application, données d\'exemple</figcaption></figure></div><div class="try"><p class="s">Partout avec moi</p><h2 id="dT2">Michel, le compagnon vocal, sur trois appareils</h2></div><section class="demo" id="d2" aria-labelledby="dT2"></section>':''}<div class="try" id="v-demo"><p class="s">${p.id==='radar'?'À vous d\'essayer':'Démo interactive'}</p><h2 id="dT"></h2></div><section class="demo" aria-labelledby="dT"></section>
 
+ <ol class="cs cs2">${[['Le défi',p.ch],['Le résultat',p.rs]].map(b=>`<li><h2>${b[0]}</h2><p>${esc(b[1])}</p></li>`).join('')}</ol>
  <dl class="meta mt">${p.meta.map(m=>`<div><dt>${m[0]}</dt><dd>${esc(m[1])}</dd></div>`).join('')}</dl>
  <div class="built" id="v-built"><div class="s">Construit avec</div><ul class="chips">${p.sk.split(/[,.]\s*(?![^()]*\))/).filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="s" style="margin-top:8px">Dépôt privé, accès sur demande.</p></div>
  <a class="try nxt" href="#${nx.id}"><p class="s">Continuer</p><h2>Projet suivant : ${esc(nx.n)} <span aria-hidden="true">→</span></h2></a>${art(nx,'a',`href="#${nx.id}" aria-label="Projet suivant : ${esc(nx.n)}"`)}`;
