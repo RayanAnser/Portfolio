@@ -311,6 +311,50 @@ em,.st span:nth-child(2){font-family:'Instrument Serif',Georgia,serif;font-style
 .nxt:hover h2 span{translate:.25em 0}
 .more{display:inline-block;margin-left:.6em;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:.2em;white-space:nowrap}
 .cap{font-size:17px}
+
+/* v10 : launchpad plus grand, barre latérale discrète */
+.hero h1{font-size:calc(4.7*var(--u))}
+.rig{width:calc(49*var(--u));right:calc(3.5*var(--u));bottom:calc(8*var(--u))}
+.leg{width:calc(39*var(--u))}
+.leg button>span:nth-child(3){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hint{position:absolute;left:6%;top:-9%;z-index:2;display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink)}
+.hint:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--radar);animation:ping 1.6s ease-out infinite}
+@keyframes ping{from{box-shadow:0 0 0 0 rgba(47,123,255,.6)}to{box-shadow:0 0 0 12px rgba(47,123,255,0)}}
+.q{cursor:pointer;transition:translate .18s,scale .18s}
+.q:hover,.q.hot{translate:0 -1.2cqw;scale:1.02}
+.q:active{translate:0 0;scale:.98}
+.side{left:10px;gap:0}
+.side a{font-size:10.5px;min-height:22px;color:transparent;gap:8px}
+.side a:before{background:#b5b5b5;width:10px}
+.side a.on{color:var(--ink)}.side a.on:before{background:var(--ink);width:22px}
+.side:hover a{color:#6a6a6a}.side:hover a.on{color:var(--ink)}
+@media(min-width:1100px){main{padding-left:44px}.mq{margin-left:-44px}.side:not(:hover) a:not(.on){width:24px;overflow:hidden;white-space:nowrap}}
+@media(max-width:640px){.hero h1{font-size:34px}.rig{width:100%}.leg{width:100%}.hint{top:-22px;left:2px}}
+
+/* v11 : en-tête refait, corrections de largeur */
+.hero,.ph{aspect-ratio:auto}
+.hero{height:calc(100svh - 64px)}
+header nav{min-height:60px;gap:6px 26px}
+header nav a,header .role{font-family:'Geist',sans-serif;text-transform:none;letter-spacing:0;font-size:14px;color:var(--ink)}
+header .me{font-weight:500;margin-right:0}
+header .role{color:var(--mute);margin-right:auto;padding-left:14px;border-left:1px solid #cfcfcf;line-height:1.2}
+header nav a:not(.me){color:var(--mute)}header nav a:not(.me):hover{color:var(--ink)}
+@media(max-width:900px){header .role{display:none}header .me{margin-right:auto}}
+@media(max-width:640px){.hero{height:auto}}
+
+/* v12 : note musique */
+.why{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px clamp(24px,5vw,80px);align-items:end;padding:clamp(36px,5.5vw,88px) max(8px,2.4vw) clamp(20px,3vw,40px)}
+.why-q{font-size:clamp(36px,5.6vw,88px);line-height:.98}
+.why-t{font-size:clamp(16px,1.3vw,20px);line-height:1.5;max-width:27em;color:#333;padding-bottom:.4em}
+@media(max-width:800px){.why{grid-template-columns:minmax(0,1fr)}}
+
+/* v13 */
+.rig{width:calc(46*var(--u));right:calc(7*var(--u));bottom:calc(9*var(--u))}
+.side a.on{color:transparent}
+.side:hover{background:#fff;padding:10px 14px 10px 0;box-shadow:0 0 0 1px var(--line)}
+.side:hover a.on{color:var(--ink)}
+@media(min-width:1100px){.side:not(:hover) a{width:24px;overflow:hidden;white-space:nowrap}}
+@media(max-width:640px){.rig{width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;translate:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -318,7 +362,7 @@ em,.st span:nth-child(2){font-family:'Instrument Serif',Georgia,serif;font-style
 <a class="sr" href="#experiences">Aller au contenu</a>
 <header>
   <nav aria-label="Principale">
-    <a class="me" href="#accueil">Rayan Anser</a>
+    <a class="me" href="#accueil">Rayan Anser</a><span class="role">Consultant Data x IA · product builder · musicien, improvisateur</span>
     <a href="#experiences">Expériences</a>
     <a href="#projets">Projets</a>
     <a href="#contact">Contact</a>
@@ -330,16 +374,16 @@ em,.st span:nth-child(2){font-family:'Instrument Serif',Georgia,serif;font-style
 <main>
 <div id="home">
   <section class="unit" id="accueil" aria-labelledby="hLp">
-    <div class="lab"><h2 id="hLp">Consultant Data x IA, product builder</h2><span class="s">Musicien, improvisateur</span></div>
+    <h2 class="sr" id="hLp">Accueil</h2>
     <div class="panel hero" id="hero">
       <h1><span>Je conçois et développe</span><span>des <em>produits IA,</em></span><span>de bout en bout.</span></h1>
-      <div class="rig"><div class="dev" id="pads"></div></div>
+      <div class="rig"><p class="hint" aria-hidden="true">Cliquez un bloc</p><div class="dev" id="pads"></div></div>
       <p class="how" id="howX">Mon parcours</p>
       <ul class="leg" id="legX" aria-labelledby="howX"></ul>
       <p class="how" id="how">Mes projets, chacun avec sa démo <span aria-hidden="true">↓</span></p>
       <ul class="leg" id="leg" aria-labelledby="how"></ul>
     </div>
-    <p class="cap">Pourquoi un Launchpad ? Je fais de la musique et de l'improvisation : écouter, proposer, rebondir. Je construis mes produits de la même façon. Les blocs blancs racontent mon parcours, les blocs de couleur ouvrent mes projets.</p>
+    <div class="why"><p class="why-q"><em>Écouter, proposer, rebondir.</em></p><p class="why-t">Je fais de la musique et de l'improvisation, et je construis mes produits de la même façon. D'où ce Launchpad : les blocs blancs racontent mon parcours, les blocs de couleur ouvrent mes projets.</p></div>
   </section>
 
   <div class="mq" aria-hidden="true"><div><span>Produit</span><span>IA générative</span><span>Conseil</span><span>Musique</span><span>Improvisation</span><span>Produit</span><span>IA générative</span><span>Conseil</span><span>Musique</span><span>Improvisation</span></div></div>
@@ -347,7 +391,7 @@ em,.st span:nth-child(2){font-family:'Instrument Serif',Georgia,serif;font-style
   <section class="unit" id="experiences" aria-labelledby="hXp">
     <div class="lab"><h2 id="hXp">Expériences</h2><span class="s">2020 à aujourd'hui</span></div>
     <article class="x" id="x-converteo">
-      <div class="xh"><h3>Converteo</h3><p class="xr">Consultant Data x IA<span class="s">Depuis 2026 · cabinet de conseil en data et IA</span></p></div>
+      <div class="xh"><h3>Converteo</h3><p class="xr">Consultant Data x IA<span class="s">Depuis 2026 · cabinet de conseil en data et IA · secteur bancaire, client anonymisé</span></p></div>
       <p class="xd">J'interviens au sein de la practice Data x IA, à la croisée du produit, de l'IA et du terrain : cadrer le besoin, prototyper vite, puis construire ce qui sera réellement utilisé.</p>
       <ul class="tags"><li><b>IA générative appliquée</b><span class="s">LLM, RAG, agents</span></li><li><b>Pipelines IA</b><span class="s">De la donnée brute au résultat en production</span></li><li><b>Product management technique</b><span class="s">Du besoin métier à la spécification</span></li></ul>
     </article>
@@ -447,7 +491,7 @@ if(!calm&&matchMedia('(hover:hover)').matches)document.addEventListener('pointer
  c.style.translate=`${e.clientX-r.left-r.width/2}px ${e.clientY-r.top-r.height/2}px`});
 
 /* launchpad */
-const X=[{id:'converteo',n:'Converteo',k:'Conseil Data x IA · depuis 2026',f:[261.6,392,523.3,659.3],r:0,c:0,h:4},{id:'xmelio',n:'Melio',k:'Fondateur · 2023 à 2025',f:[349.2,523.3,698.5],r:0,c:4,h:2},{id:'jellysmack',n:'Jellysmack',k:'Production · 2020 à 2022',f:[196,293.7,392],r:2,c:4,h:2}].map(x=>({...x,x:1}));
+const X=[{id:'converteo',n:'Converteo',k:'Data x IA · depuis 2026',f:[261.6,392,523.3,659.3],r:0,c:0,h:4},{id:'xmelio',n:'Melio',k:'Fondateur · 2023 à 2025',f:[349.2,523.3,698.5],r:0,c:4,h:2},{id:'jellysmack',n:'Jellysmack',k:'Production · 2020 à 2022',f:[196,293.7,392],r:2,c:4,h:2}].map(x=>({...x,x:1}));
 const B=X.concat(P.map((p,k)=>({...p,r:4+(k>>1)*2,c:k%2*4,h:2})));
 const pads=$('#pads'),scale=[130.8,146.8,164.8,196,220,261.6,293.7,329.6],lit=[1,4,10,15];
 pads.innerHTML=scale.map((_,i)=>`<button class="rb${lit.includes(i)?' lit':''}" data-i="${i}" aria-label="Note ${i+1}"></button>`).join('')+'<span class="logo" aria-hidden="true"></span>'+
