@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rayan Anser, projets</title>
+<meta name="claude:search" content="Portfolio de développeur présentant quatre projets d'IA et un parcours de product builder. La page défile à la verticale : de grands panneaux blancs sur fond gris clair, avec le nom de chaque projet en lettres géantes rognées et un rond bleu ou vert. Un contrôleur à pads façon Launchpad joue un accord par projet. Chaque projet ouvre une étude de cas avec une mini-démo interactive. Aussi appelé site vitrine, book de projets ou CV interactif.">
+<meta name="description" content="Rayan Anser, consultant Data x IA chez Converteo, fondateur de Melio, ex-Jellysmack. Quatre produits IA avec démo : assistant personnel, génération musicale, performance live, agrégateur d'actualité.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ededed;--ink:#171717;--mute:#6a6a6a;--line:#e4e4e4;--soft:#f5f5f5;--night:#06141a;
+--radar:#2f7bff;--melio:#00e5ff;--livesaga:#00bfa5;--neutra:#bfd9e0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 'Geist',ui-sans-serif,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3,p,dl,dd,ul,ol{margin:0;padding:0;font:inherit}
+ul,ol{list-style:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.s{font-size:13px;color:var(--mute);line-height:1.4}
+
+header{position:sticky;top:0;z-index:10;background:var(--bg)}
+header nav{display:flex;align-items:center;gap:6px 22px;padding:0 max(16px,2.8vw);min-height:56px;font-size:13px;color:var(--mute)}
+header a{text-decoration:none;padding:14px 0}
+header a:hover{color:var(--ink)}
+header .me{margin-right:auto;color:var(--ink)}
+
+.ruler{position:fixed;left:max(16px,2.8vw);top:50%;translate:0 -50%;width:18px;height:220px;display:none;background:repeating-linear-gradient(#b0b0b0 0 1px,transparent 1px 10px)}
+.ruler i{position:absolute;left:0;top:0;width:18px;height:30px;border:1px solid #8f8f8f;background:var(--bg)}
+@media(min-width:1180px){.ruler{display:block}}
+
+main{max-width:992px;margin:0 auto;padding:24px 16px 96px}
+.unit{margin-bottom:56px}
+.lab{display:flex;justify-content:space-between;gap:16px;margin-bottom:8px}
+.lab h2,.lab h3{font-size:13px;color:var(--mute);font-weight:400}
+.cap{margin-top:12px;font-size:15px;color:var(--mute)}
+
+.panel{display:block;position:relative;aspect-ratio:5/3;background:#fff;overflow:hidden;container-type:inline-size;text-decoration:none}
+.panel .c{position:absolute;top:0;left:var(--cx);width:60cqw;height:60cqw;border-radius:50%;background:var(--c);transition:translate .6s cubic-bezier(.2,.8,.2,1)}
+.panel .w{position:absolute;left:var(--ox);top:1.6cqw;font-weight:500;font-size:55.5cqw;line-height:1;letter-spacing:-.05em;color:#000;white-space:nowrap}
+.miss .w{color:#dadada}
+.miss p{position:absolute;left:6.1cqw;bottom:5cqw;font-weight:500;font-size:6.1cqw;letter-spacing:-.03em;line-height:1}
+.contact{font-weight:500;font-size:6.1cqw;letter-spacing:-.03em;line-height:1}
+.contact>*{position:absolute;text-decoration:none}
+.contact a:hover{text-decoration:underline;text-underline-offset:.12em}
+.contact .off{color:#c2c2c2}
+
+/* hero */
+.hero{display:flex;flex-direction:column;padding:4.4cqw;aspect-ratio:10/7.4}
+.hero h1{font-weight:500;font-size:5.8cqw;line-height:1;letter-spacing:-.045em;position:relative;z-index:1}
+.hero h1 span{display:block}
+.hero h1{margin-bottom:auto}
+.hero .sub{margin-top:2.2cqw;max-width:30em;font-size:max(13px,1.55cqw);color:var(--mute);line-height:1.45;position:relative;z-index:1}
+.hero .sub b{font-weight:500;color:var(--ink)}
+.how{margin-top:2.6cqw;margin-bottom:1cqw;font-weight:500;font-size:max(14px,1.55cqw);position:relative;z-index:1}
+.leg{width:43cqw;position:relative;z-index:1}
+.leg button{display:grid;grid-template-columns:3.4cqw auto 1fr auto auto;align-items:center;gap:1cqw;width:100%;min-height:max(44px,4.1cqw);border-top:1px solid var(--line);text-align:left;font-size:max(13px,1.45cqw);color:var(--mute)}
+.leg .go{color:var(--ink);opacity:0;transition:opacity .2s}.leg button:hover .go,.leg button.hot .go{opacity:1}
+.leg li:last-child button{border-bottom:1px solid var(--line)}
+.leg b{font-weight:500;font-size:max(17px,2.3cqw);letter-spacing:-.02em;color:var(--ink)}
+.leg .sw{height:max(10px,1.15cqw);width:max(10px,1.15cqw);background:var(--c);justify-self:end;transition:width .3s cubic-bezier(.2,.8,.2,1)}
+.leg button:hover .sw,.leg button.hot .sw{width:7cqw}
+.rig{position:absolute;right:5cqw;bottom:9cqw;width:41cqw;perspective:130cqw}
+.dev{container-type:inline-size;aspect-ratio:1;display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(9,1fr);gap:1.7cqw;padding:4.6cqw;border-radius:5.2cqw;
+ background:linear-gradient(150deg,#1d2024,#0b0c0e 62%);
+ box-shadow:inset 0 1px 0 #3a3f45,inset 0 0 0 1px #000,0 9px 0 -1px #050607,0 44px 60px -22px rgba(6,20,26,.5),0 12px 24px -8px rgba(6,20,26,.35);
+ transform:rotateX(calc(20deg + var(--rx,0deg))) rotateZ(calc(-9deg + var(--rz,0deg)));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.q{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(var(--h),1fr);gap:1.7cqw}
+.q{position:relative}
+.q .t{position:absolute;left:50%;top:50%;translate:-50% -50%;padding:.35em .7em;border-radius:99px;background:rgba(8,9,11,.86);color:#fff;font-weight:500;font-size:5.4cqw;letter-spacing:-.02em;line-height:1.2;white-space:nowrap;pointer-events:none}
+.q:hover .t,.q.hot .t{background:#fff;color:#000}
+.q i{position:relative;border-radius:16%;background:color-mix(in srgb,var(--c) 20%,#1a1d21);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.q i:after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--c) 62%,#fff),var(--c) 72%);box-shadow:0 0 14px color-mix(in srgb,var(--c) 70%,transparent);opacity:.24;animation:wave 4.2s ease-in-out infinite;animation-delay:calc(var(--d)*120ms)}
+@keyframes wave{0%,46%,100%{opacity:.24}18%{opacity:1}}
+.q:hover i:after,.q.hot i:after,.q:focus-visible i:after{opacity:1;animation:none}
+.q i.on:after{background:#fff;box-shadow:0 0 18px #fff;opacity:1;animation:none}
+.q:focus-visible{outline-color:#fff}
+.rb{border-radius:50%;scale:.72;background:#2b3035;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);transition:background .2s}
+.rb.lit{background:#f2f2f2;box-shadow:0 0 10px rgba(255,255,255,.5)}
+.rb:hover{background:#59626b}
+.rb.on{background:var(--melio);box-shadow:0 0 14px var(--melio)}
+.logo{align-self:center;justify-self:center;width:46%;aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 2px #3a3f45}
+@media(max-width:640px){.hero{aspect-ratio:auto;padding:20px}.hero h1{font-size:36px}.hero h1{margin-bottom:0}.how{margin-top:22px;margin-bottom:8px}
+ .rig{position:static;width:100%;margin:28px 0 8px;perspective:900px}.dev{transform:rotateX(14deg) rotateZ(-4deg)}
+ .leg{width:100%}.leg button{grid-template-columns:28px auto 1fr auto auto;gap:8px}.leg button:hover .sw,.leg button.hot .sw{width:40px}}
+
+/* experiences */
+.x{background:#fff;padding:clamp(20px,4.4vw,42px);margin-bottom:8px;container-type:inline-size;overflow:hidden}
+.xh{display:flex;flex-direction:column;gap:clamp(12px,2cqw,20px)}
+.x h3{font-weight:500;font-size:clamp(56px,15cqw,148px);line-height:.86;letter-spacing:-.05em;margin-left:-.045em}
+.xr{font-weight:500;font-size:clamp(17px,2.3cqw,22px);letter-spacing:-.02em;line-height:1.25;padding-bottom:.2em}
+.xr .s{display:block;font-weight:400;letter-spacing:0;margin-top:4px}
+.xd{max-width:36em;margin:clamp(20px,3.4cqw,32px) 0;color:#333}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
+.kpi li{padding:14px 16px 0 0}
+.kpi b{display:block;font-weight:500;font-size:clamp(30px,5.2cqw,50px);line-height:1;letter-spacing:-.04em;white-space:nowrap}
+.kpi b:after{content:"";display:inline-block;width:.2em;height:.2em;border-radius:50%;background:var(--c);margin-left:.12em}
+.kpi span{display:block;font-size:13px;color:var(--mute);line-height:1.4;margin-top:8px;max-width:15em}
+.edu,.tags{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 24px}
+.tags{border-top:1px solid var(--ink);padding-top:16px}
+.edu b,.tags b{display:block;font-weight:500;font-size:19px;letter-spacing:-.02em}
+@media(max-width:640px){.xr{text-align:left}.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi li{padding-bottom:14px}.edu,.tags{grid-template-columns:minmax(0,1fr)}}
+
+/* project view */
+.back{display:inline-block;font-size:13px;color:var(--mute);text-decoration:none;padding:12px 0;margin-bottom:8px}
+.back:hover{color:var(--ink)}
+.st{font-weight:500;font-size:clamp(26px,4.6vw,44px);line-height:1.38;letter-spacing:-.03em;margin:56px 0 40px}
+.st span{display:block}.st span:nth-child(2){padding-left:.9em}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 24px;margin-bottom:48px}
+.meta dt,.cs h2{font-size:13px;color:var(--mute);margin-bottom:4px}
+.cs{columns:2;column-gap:24px;margin-bottom:24px}
+.cs div{break-inside:avoid;margin-bottom:30px}
+.cs p{max-width:34em}
+@media(max-width:700px){.meta{grid-template-columns:minmax(0,1fr)}.cs{columns:1}}
+.built{margin:40px 0 64px}
+.built p{max-width:44em}
+
+/* demos */
+.demo{background:#fff;padding:clamp(16px,3.2vw,30px)}
+.b{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:#000;color:#fff;font-weight:500;font-size:15px}
+.b:hover{background:#333}
+.b.o{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px #c9c9c9}
+.b.o:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.b.o[aria-pressed=true]{background:#000;color:#fff;box-shadow:none}
+.b:disabled{opacity:.35;cursor:not-allowed}
+.tray{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.box{background:var(--soft);padding:16px;margin-top:14px}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+input[type=text]{font:16px 'Geist',sans-serif;width:100%;min-height:44px;padding:8px 12px;border:1px solid #c9c9c9;border-radius:0;background:#fff;color:var(--ink)}
+.inbox li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.inbox li.off{color:#8a8a8a}.inbox li.off .pv{color:#8a8a8a}
+.inbox .who{font-weight:500;font-size:15px}
+.inbox .pv{font-size:13px;color:var(--mute);grid-column:1}
+.inbox .tag{grid-row:1/3;grid-column:2;font-size:13px;color:var(--mute)}
+.inbox li.off .tag{text-decoration:line-through;color:#8a8a8a}
+.inbox .tag button{min-height:32px;padding:0 10px;background:#000;color:#fff}
+.inbox li.pick .tag button{background:var(--c);color:#000}
+.draft{white-space:pre-wrap;font-size:15px}
+.checks{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:13px;color:var(--mute);margin:12px 0 16px}
+.checks li:before{content:"✓ "}
+.term{font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;min-height:104px;overflow-wrap:anywhere}
+.term .p{color:var(--mute)}.term .v{display:inline-block;padding:0 6px;font-weight:700;color:#000}
+.term .ok{background:var(--melio)}.term .ko{background:#000;color:#fff}
+.scenes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.scene{text-align:left;outline-offset:2px}
+.scene svg{display:block;width:100%;height:auto}
+.scene span{display:block;font-size:13px;padding:6px 0;color:var(--mute)}
+.scene[aria-pressed=true] span{color:var(--ink);font-weight:500}
+.scene[aria-pressed=true] svg{outline:3px solid #000}
+.steps{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:13px;color:#8a8a8a}
+.steps li:before{content:"○ "}.steps li.done{color:var(--ink)}.steps li.done:before{content:"● "}.steps li.run{color:var(--ink)}
+pre.json{font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:0;white-space:pre-wrap}
+.eq{display:flex;gap:3px;align-items:flex-end;height:36px;margin-top:10px}
+.eq i{flex:1;background:#000;height:6%;transition:height .12s}
+.stage{position:relative;aspect-ratio:16/8;background:#000;overflow:hidden}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.stage .ov{position:absolute;left:12px;bottom:10px;right:12px;font-size:14px;color:#fff;text-shadow:0 1px 3px #000}
+.pipe{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0;font-size:13px;color:#8a8a8a}
+.pipe span.on{color:var(--ink)}.pipe span:before{content:"○ "}.pipe span.on:before{content:"● "}
+.mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.mini button{min-height:56px;background:var(--night);color:#fff;font-size:14px;font-weight:500;border-radius:4px}
+.mini button.on{background:var(--c);color:#000}
+.jrow{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.orb{width:44px;height:44px;border-radius:50%;flex:none;background:var(--os,#c9c9c9);transition:background .3s}
+.card{border:1px solid var(--ink);padding:14px;margin-top:14px}
+.card .k{font-size:13px;color:var(--mute);margin-bottom:4px}
+.tree{font:13px/1.7 ui-monospace,Menlo,Consolas,monospace}
+.tree li.new{background:var(--c);padding:0 6px;margin:0 -6px}
+.big{font-weight:500;font-size:44px;letter-spacing:-.03em;line-height:1}
+.bias{display:flex;height:40px;margin-top:14px;font-size:13px;font-weight:500}
+.bias div{display:flex;align-items:center;justify-content:center;transition:flex-basis .3s;overflow:hidden;white-space:nowrap}
+.bias .L{background:#000;color:#fff}.bias .C{background:#dcdcdc}.bias .R{background:#1f5fd6;color:#fff}
+.cur{position:relative;height:14px;margin-top:4px}
+.cur i{position:absolute;top:0;width:0;height:0;border:7px solid transparent;border-bottom-color:#000;translate:-7px 0;transition:left .3s}
+.legend{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="sr" href="#experiences">Aller au contenu</a>
+<header>
+  <nav aria-label="Principale">
+    <a class="me" href="#accueil">Rayan Anser</a>
+    <a href="#experiences">Expériences</a>
+    <a href="#projets">Projets</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+<div class="ruler" aria-hidden="true"><i id="rI"></i></div>
+
+<main>
+<div id="home">
+  <section class="unit" id="accueil" aria-labelledby="hLp">
+    <div class="lab"><h2 id="hLp">Consultant Data x IA, product builder</h2><span class="s">Musicien, improvisateur</span></div>
+    <div class="panel hero" id="hero">
+      <h1><span>Je conçois et développe</span><span>des produits IA,</span><span>de bout en bout.</span></h1>
+      <div class="rig"><div class="dev" id="pads"></div></div>
+      <p class="how" id="howX">Mon parcours</p>
+      <ul class="leg" id="legX" aria-labelledby="howX"></ul>
+      <p class="how" id="how">Mes projets, chacun avec sa démo <span aria-hidden="true">↓</span></p>
+      <ul class="leg" id="leg" aria-labelledby="how"></ul>
+    </div>
+    <p class="cap">Pourquoi un Launchpad ? Je fais de la musique et de l'improvisation : écouter, proposer, rebondir. Je construis mes produits de la même façon. Les blocs blancs racontent mon parcours, les blocs de couleur ouvrent mes projets.</p>
+  </section>
+
+  <section class="unit" id="experiences" aria-labelledby="hXp">
+    <div class="lab"><h2 id="hXp">Expériences</h2><span class="s">2020 à aujourd'hui</span></div>
+    <article class="x" id="x-converteo">
+      <div class="xh"><h3>Converteo</h3><p class="xr">Consultant Data x IA<span class="s">Depuis 2026 · cabinet de conseil en data et IA</span></p></div>
+      <p class="xd">J'interviens au sein de la practice Data x IA, à la croisée du produit, de l'IA et du terrain : cadrer le besoin, prototyper vite, puis construire ce qui sera réellement utilisé.</p>
+      <ul class="tags"><li><b>IA générative appliquée</b><span class="s">LLM, RAG, agents</span></li><li><b>Pipelines IA</b><span class="s">De la donnée brute au résultat en production</span></li><li><b>Product management technique</b><span class="s">Du besoin métier à la spécification</span></li></ul>
+    </article>
+    <article class="x" id="x-xmelio" style="--c:var(--melio)">
+      <div class="xh"><h3>Melio</h3><p class="xr">Fondateur et Product Manager<span class="s">Paris · 2023 à 2025 · SaaS B2B</span></p></div>
+      <p class="xd">Une plateforme qui analyse une vidéo et compose sa musique sur mesure. J'ai porté la vision produit, mené la recherche utilisateur et conçu avec l'équipe technique toute la chaîne IA, de l'analyse des scènes à la génération audio.</p>
+      <ul class="kpi"><li><b>700</b><span>utilisateurs</span></li><li><b>50</b><span>entretiens utilisateurs pour valider la proposition de valeur</span></li><li><b>65 %</b><span>de rétention d'un mois sur l'autre</span></li><li><b>−40 %</b><span>de temps d'analyse par vidéo, de 120 à 72 secondes</span></li></ul>
+    </article>
+    <article class="x" id="x-jellysmack" style="--c:var(--radar)">
+      <div class="xh"><h3>Jellysmack</h3><p class="xr">Head of Production, formats courts<span class="s">Levallois-Perret · 2020 à 2022 · poste en anglais</span></p></div>
+      <p class="xd">Un groupe de médias sociaux à 10 milliards de vues par mois. J'ai dirigé la production de formats courts pour TikTok, YouTube Shorts et Instagram Reels, et construit les outils internes de suivi des performances avec les data analysts.</p>
+      <ul class="kpi"><li><b>100 M</b><span>de vues sur les contenus gérés</span></li><li><b>8</b><span>monteurs vidéo encadrés, en méthode agile</span></li><li><b>−30 %</b><span>de cycles de révision grâce à la relecture entre pairs</span></li><li><b>3</b><span>plateformes suivies : CTR, durée de visionnage, engagement</span></li></ul>
+    </article>
+    <div class="x edu">
+      <p><b>Le Wagon</b><span class="s">Développement web · Paris · 2022 à 2023</span></p>
+      <p><b>Kedge Business School</b><span class="s">Master Grande École, marketing · 2015 à 2019</span></p>
+      <p><b>Anglais courant</b><span class="s">TOEIC 990 sur 990 · espagnol intermédiaire</span></p>
+    </div>
+  </section>
+
+  <div id="projets"></div>
+
+  <section class="unit" id="contact" aria-labelledby="hCo">
+    <div class="lab"><h2 id="hCo">Contact</h2></div>
+    <div class="panel contact">
+      <a href="https://github.com/RayanAnser" style="left:5cqw;top:5cqw">GitHub</a>
+      <span class="off" style="right:5cqw;top:5cqw">LinkedIn</span>
+      <span class="off" style="left:50%;top:50%;translate:-50% -50%">Email</span>
+      <span class="off" style="left:5cqw;bottom:5cqw">CV</span>
+      <span style="right:5cqw;bottom:5cqw">2026</span>
+    </div>
+  </section>
+</div>
+<article id="view" hidden></article>
+</main>
+
+<script>
+{
+const P=[
+{id:'radar',n:'Radar',k:'Assistant personnel',ox:-3.9,cx:45.8,f:[261.6,329.6,392,523.3],m:'2026 · En production',
+ d:"Assistant qui prépare mes réponses. Il prépare, je valide.",
+ st:['Radar prépare mes réponses.','Je valide.','Rien ne part sans moi.'],
+ meta:[['Rôle','Conception et développement, seul, avec Claude Code en binôme'],['Période','Novembre à décembre 2026'],['Statut','En ligne sur Railway, 943 tests automatisés']],
+ pb:"Des messages LinkedIn, des pistes de missions et des démarches restent sans réponse faute de temps, et les relances se perdent.",
+ ap:"Le serveur reste l'orchestrateur. Claude n'est qu'une brique : un appel par message, un seul outil de sortie structurée, aucun outil d'action. Un modèle rapide écarte spams et publicités, le modèle principal rédige. Les règles de rédaction sont vérifiées en code après chaque génération, avec relance du modèle jusqu'à trois fois.",
+ ch:"Laisser une IA écrire sans jamais envoyer à ma place. Un message n'entre en file qu'après « Valider et envoyer » puis « Confirmer l'envoi », avec l'empreinte SHA-256 du texte exact revérifiée avant l'envoi et un plafond de 5 envois par jour. Michel, le compagnon vocal, n'a aucun outil d'envoi, et un test le vérifie.",
+ rs:"Compagnon vocal temps réel (WebRTC), pilotage par gestes et par regard calculé dans le navigateur (aucune image ne quitte l'appareil), résumé quotidien sur Telegram, coque de bureau Windows en Tauri.",
+ sk:"Python, FastAPI, SQLite, API Claude (Haiku et Sonnet), OpenAI Realtime, MediaPipe, Playwright, Tauri et Rust, Railway"},
+{id:'melio',n:'Melio',k:'Musique générée pour la vidéo',ox:-3.6,cx:41.7,f:[349.2,440,523.3,698.5],m:'2023–2025 · Produit',
+ d:"Une musique originale générée pour chaque vidéo.",
+ st:['Melio regarde la vidéo,','en déduit l\'ambiance','et compose la bande-son.'],
+ meta:[['Rôle','Fondateur et Product Manager, développeur principal (191 commits) dans une équipe de 5'],['Période','2023 à 2025'],['Statut','Produit avec abonnements Stripe, plus de 250 pull requests fusionnées']],
+ pb:"Trouver une musique libre de droits qui colle vraiment à une vidéo prend des heures, et le résultat est rarement sur mesure.",
+ ap:"L'utilisateur dépose une vidéo (ou une image, un PDF). Un worker Sidekiq l'envoie à Gemini avec une consigne qui impose un JSON strict : ambiance, tempo, instruments, prompt musical. Ce prompt part vers une API de génération musicale, et des titres existants sont recommandés en parallèle via Spotify.",
+ ch:"Les API de génération musicale changent et tombent. Quatre fournisseurs ont été branchés (GoAPI, MusicAPI, Mureka, sunoapi.org) derrière la même interface, pour basculer par configuration.",
+ rs:"Comptes, historique des analyses, régénération d'un morceau, abonnements et webhooks Stripe, front marketing sur Webflow.",
+ sk:"Ruby on Rails 7, PostgreSQL, Sidekiq et Redis, Gemini, Suno, API Spotify, Stripe, Cloudinary, Webflow"},
+{id:'livesaga',n:'LiveSaga',k:'Performance live',ox:-84.7,cx:8.3,f:[220,277.2,329.6,440],m:'2025 · Prototype de scène',
+ d:"Une saga musicale et visuelle dirigée en direct au Launchpad.",
+ st:['Une saga jouée en direct.','Le public choisit.','Je dirige au Launchpad.'],
+ meta:[['Rôle','Conception et développement, seul'],['Période','2025'],['Statut','Prototype de performance']],
+ pb:"Faire d'une IA générative un instrument de scène, jouable en temps réel, et non un outil de bureau.",
+ ap:"Le Launchpad envoie ses messages par un pont OSC vers Rails. Des services enchaînent parole vers texte (Whisper), image (SDXL Lightning), vidéo (Wan 2.2) et musique, puis ActionCable pousse chaque nouveau plan à l'écran de scène.",
+ ch:"Garder une continuité visuelle d'un plan à l'autre. La dernière image de la vidéo précédente est extraite avec ffmpeg, et Gemini écrit le plan suivant à partir de cette image et de la péripétie choisie.",
+ rs:"Prototype complet de la chaîne. Un script d'analyse des pistes (tempo, tonalité par chromagramme, découpe en phrases et boucles) prépare la matière musicale, et la partition lumineuse se joue sur le Launchpad.",
+ sk:"Rails 7, ActionCable, OSC et MIDI, Python (mido, librosa), Whisper, SDXL Lightning, Wan 2.2, Gemini, ffmpeg"},
+{id:'neutra',n:'Neutra',k:"Comparateur d'actualité",ox:-3.3,cx:-12.5,f:[196,246.9,293.7,392],m:'2025 · Prototype',
+ d:"L'actualité regroupée par sujet, avec le bord des sources.",
+ st:['Un sujet.','Plusieurs médias.','De quel bord ?'],
+ meta:[['Rôle','Conception et développement, seul'],['Période','Décembre 2025'],['Statut','Prototype fonctionnel']],
+ pb:"Sur un même sujet, on lit souvent un seul média sans savoir de quel côté il penche.",
+ ap:"Les articles arrivent de l'API GNews. Les titres sont vectorisés par un modèle multilingue (MiniLM), normalisés, puis regroupés par clustering agglomératif en distance cosinus. Chaque source porte un score de biais de -1 à 1, agrégé par sujet.",
+ ch:"Reconnaître le même événement titré différemment par chaque média. Les embeddings multilingues normalisés et un seuil de distance de 0,5 regroupent les variantes sans fixer le nombre de sujets à l'avance.",
+ rs:"API FastAPI et front React : sujet principal, répartition gauche, centre, droite et curseur moyen pour chaque sujet.",
+ sk:"FastAPI, SQLModel, sentence-transformers, scikit-learn, API GNews, React, Vite, Tailwind, Recharts"}
+];
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const byId=id=>P.find(p=>p.id===id);
+let stops=[];
+
+/* audio */
+let ac;
+const actx=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){ac=null}return ac};
+function tone(f,t=0,d=.5,type='triangle',v=.12){const a=actx();if(!a)return;const o=a.createOscillator(),g=a.createGain(),s=a.currentTime+t;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.02);g.gain.exponentialRampToValueAtTime(.0008,s+d);o.connect(g).connect(a.destination);o.start(s);o.stop(s+d+.05)}
+
+/* panels */
+const art=(p,tag,attr)=>`<${tag} class="panel" ${attr} style="--c:var(--${p.id});--cx:${p.cx}cqw;--ox:${p.ox}cqw"><span class="c"></span><span class="w" aria-hidden="true">${esc(p.n)}</span></${tag}>`;
+$('#projets').innerHTML=P.map(p=>`<section class="unit" id="p-${p.id}"><div class="lab"><h2>${esc(p.n)}</h2><span class="s">${esc(p.m)}</span></div>${art(p,'a',`href="#${p.id}" aria-label="${esc(p.n)} : ouvrir le projet et sa démo"`)}<p class="cap">${esc(p.d)}</p></section>`).join('');
+
+/* the circle follows the pointer */
+if(!calm&&matchMedia('(hover:hover)').matches)document.addEventListener('pointermove',e=>{const pn=e.target.closest?.('.panel');
+ $$('.panel .c').forEach(c=>{if(c.parentNode!==pn)c.style.translate=''});
+ const c=pn&&$('.c',pn);if(!c)return;const r=pn.getBoundingClientRect(),d=r.height,base=parseFloat(pn.style.getPropertyValue('--cx'))/100*r.width;
+ c.style.translate=`${e.clientX-r.left-d/2-base}px ${e.clientY-r.top-d/2}px`});
+
+/* launchpad */
+const X=[{id:'converteo',n:'Converteo',k:'Conseil Data x IA · depuis 2026',f:[261.6,392,523.3,659.3],r:0,c:0,h:4},{id:'xmelio',n:'Melio',k:'Fondateur · 2023 à 2025',f:[349.2,523.3,698.5],r:0,c:4,h:2},{id:'jellysmack',n:'Jellysmack',k:'Production · 2020 à 2022',f:[196,293.7,392],r:2,c:4,h:2}].map(x=>({...x,x:1}));
+const B=X.concat(P.map((p,k)=>({...p,r:4+(k>>1)*2,c:k%2*4,h:2})));
+const pads=$('#pads'),scale=[130.8,146.8,164.8,196,220,261.6,293.7,329.6],lit=[1,4,10,15];
+pads.innerHTML=scale.map((_,i)=>`<button class="rb${lit.includes(i)?' lit':''}" data-i="${i}" aria-label="Note ${i+1}"></button>`).join('')+'<span class="logo" aria-hidden="true"></span>'+
+ B.map(p=>`<button class="q" style="--c:${p.x?'#fff':`var(--${p.id})`};--h:${p.h};grid-area:${p.r+2}/${p.c+1}/${p.r+2+p.h}/${p.c+5}" data-id="${p.id}" aria-label="${esc(p.n)} : ${p.x?'voir cette expérience':'ouvrir le projet et sa démo'}">${Array.from({length:4*p.h},(_,i)=>`<i style="--d:${p.c+i%4+p.r+(i>>2)}"></i>`).join('')}<span class="t">${esc(p.n)}</span></button>`).join('')+
+ scale.map((_,i)=>`<button class="rb${lit.includes(i+8)?' lit':''}" style="grid-area:${i+2}/9" data-i="${i+8}" aria-label="Note ${i+9}"></button>`).join('');
+const row=(p,i)=>`<li><button style="--c:${p.x?'#000':`var(--${p.id})`}" data-id="${p.id}"><span>0${i+1}</span><b>${esc(p.n)}</b><span>${esc(p.k)}</span><span class="go">${p.x?'Voir ↓':'Démo →'}</span><span class="sw"></span></button></li>`;
+$('#legX').innerHTML=X.map(row).join('');$('#leg').innerHTML=P.map(row).join('');
+const hero=$('#hero');
+function play(id){const p=B.find(x=>x.id===id),b=$(`.q[data-id="${id}"]`);p.f.forEach((f,i)=>tone(f,i*.09,.9));
+ $$('i',b).forEach((c,i)=>{const r=Math.round(Math.hypot(i%4-1.5,(i>>2)-(p.h-1)/2));setTimeout(()=>{c.classList.add('on');setTimeout(()=>c.classList.remove('on'),240)},calm?0:r*90)});
+ setTimeout(()=>{if(p.x)$('#x-'+id).scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});else location.hash=id},calm?0:520)}
+$$('[data-id]',hero).forEach(b=>{b.addEventListener('click',()=>play(b.dataset.id));
+ const hot=v=>$$(`[data-id="${b.dataset.id}"]`,hero).forEach(x=>x.classList.toggle('hot',v));
+ b.addEventListener('pointerenter',()=>hot(1));b.addEventListener('pointerleave',()=>hot(0));b.addEventListener('focus',()=>hot(1));b.addEventListener('blur',()=>hot(0))});
+$$('.rb',pads).forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;tone(scale[i%8]*(i<8?2:1),0,.6,'sine',.1);b.classList.add('on');setTimeout(()=>b.classList.remove('on'),300)}));
+if(!calm&&matchMedia('(hover:hover)').matches){hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();pads.style.setProperty('--rx',((.5-(e.clientY-r.top)/r.height)*9).toFixed(2)+'deg');pads.style.setProperty('--rz',(((e.clientX-r.left)/r.width-.5)*7).toFixed(2)+'deg')});
+ hero.addEventListener('pointerleave',()=>{pads.style.removeProperty('--rx');pads.style.removeProperty('--rz')})}
+
+/* ruler */
+const rI=$('#rI');
+const onScroll=()=>{const m=document.documentElement.scrollHeight-innerHeight;rI.style.top=(m>0?scrollY/m:0)*190+'px'};
+addEventListener('scroll',onScroll,{passive:true});
+
+/* ---------- demos ---------- */
+const DEMO={
+radar(d){
+ const M=[
+  {w:'Claire, recrutement tech',pv:"Bonjour Rayan, j'ai une mission data à Lyon qui pourrait vous plaire…",k:1,dr:"Bonjour Claire,\n\nMerci pour votre message. La mission pourrait m'intéresser : pourriez-vous m'en dire plus sur le périmètre, la durée et le budget ?\nJe serais également curieux de connaître les modalités d'organisation du travail.\n\nBien à vous,\nRayan"},
+  {w:'Offre premium LinkedIn',pv:"Profitez de 2 mois offerts sur Premium Career…",k:0},
+  {w:'Thomas, ESN',pv:"Suite à notre échange, on peut caler un point la semaine prochaine ?",k:1,dr:"Bonjour Thomas,\n\nMerci pour votre relance. Je serais ravi d'en reparler : pourriez-vous me proposer quelques créneaux ? Je vous confirmerai celui qui me convient.\n\nBonne journée,\nRayan"},
+  {w:'Webinaire growth hacking',pv:"Dernières places pour notre masterclass gratuite !",k:0}];
+ d.innerHTML=`<ul class="inbox">${M.map(m=>`<li><span class="who">${esc(m.w)}</span><span class="pv">${esc(m.pv)}</span><span class="tag">À trier</span></li>`).join('')}</ul>
+ <div class="tray" style="margin-top:16px"><button class="b" id="rGo">Analyser les 4 messages</button></div><div id="rOut" aria-live="polite"></div>
+ <p class="note">Messages d'exemple. Radar écarte le bruit, prépare des brouillons, puis attend deux validations.</p>`;
+ const li=$$('.inbox li',d),out=$('#rOut',d);let sent=0;
+ $('#rGo',d).onclick=e=>{e.target.disabled=true;M.forEach((m,i)=>setTimeout(()=>{const t=$('.tag',li[i]);
+  if(!m.k){li[i].classList.add('off');t.textContent='Écarté';tone(180,0,.15,'sine',.06)}
+  else{t.textContent='';const b=document.createElement('button');b.textContent='Brouillon prêt';b.onclick=()=>show(i);t.append(b);tone(660,0,.2,'sine',.06)}
+  if(i===M.length-1)show(0)},calm?0:420*(i+1)))};
+ function show(i){li.forEach((x,j)=>x.classList.toggle('pick',j===i));
+  out.innerHTML=`<div class="box"><div class="draft"></div></div><ul class="checks"><li>Conditionnel, 5 phrases au plus</li><li>Aucun créneau proposé sans accord</li><li>Ni « remote » ni « télétravail »</li></ul><div class="tray"><button class="b" id="rV">Valider et envoyer</button><span class="s" style="margin-left:auto">Envois du jour : ${sent} sur 5</span></div>`;
+  $('.draft',out).textContent=M[i].dr;
+  $('#rV',out).onclick=()=>{$('.tray',out).innerHTML=`<span class="s">Texte exact figé (empreinte SHA-256). Confirmer ?</span><button class="b" id="rC">Confirmer l'envoi</button><button class="b o" id="rX">Annuler</button>`;
+   $('#rC',out).onclick=()=>{sent++;$('.tray',out).innerHTML=`<span class="s">Placé dans la file d'envoi. Envois du jour : ${sent} sur 5. Le collecteur local l'enverra à son prochain passage.</span>`;tone(523,0,.2);tone(784,.12,.3)};
+   $('#rX',out).onclick=()=>show(i)}}
+ return 'Essayer : trier une boîte de réception'},
+melio(d){
+ const S=[
+  {n:'Rando au lever du soleil',sky:['#2f7bff','#8cffd2'],g:'#06313a',m:{ambiance:'épique et lumineuse',tempo:96,tonalite:'ré majeur',instruments:['cordes','cor','percussions douces'],prompt:'Cinematic orchestral rise, warm strings, gentle horns, hopeful mountain sunrise, 96 BPM'},sc:[293.7,329.6,370,440,493.9,587.3],bpm:96,w:'triangle'},
+  {n:'Pub pour un café',sky:['#0b4a45','#00bfa5'],g:'#062522',m:{ambiance:'chaleureuse, intime',tempo:84,tonalite:'fa majeur',instruments:['piano électrique','contrebasse','balais'],prompt:'Lo-fi jazz, Rhodes piano, upright bass, brushed drums, cosy morning coffee, 84 BPM'},sc:[349.2,392,440,523.3,587.3,659.3],bpm:84,w:'triangle'},
+  {n:'Tuto de code',sky:['#06141a','#123a52'],g:'#06141a',m:{ambiance:'concentrée, régulière',tempo:110,tonalite:'la mineur',instruments:['synthé pulsé','basse','boîte à rythme'],prompt:'Minimal electronic, pulsing synth arpeggio, soft kick, focused coding session, 110 BPM'},sc:[220,261.6,293.7,329.6,392,440],bpm:110,w:'square'}];
+ const pic=(s,i)=>`<svg viewBox="0 0 160 90" aria-hidden="true"><defs><linearGradient id="mg${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s.sky[0]}"/><stop offset="1" stop-color="${s.sky[1]}"/></linearGradient></defs><rect width="160" height="90" fill="url(#mg${i})"/>`+
+  [`<circle cx="112" cy="56" r="14" fill="#fff"/><path d="M0 90 L40 40 L62 62 L92 28 L130 70 L160 50 V90Z" fill="${s.g}"/>`,
+   `<rect x="52" y="44" width="46" height="34" rx="6" fill="#fff"/><path d="M98 52 q14 0 14 10 q0 10 -14 10" fill="none" stroke="#fff" stroke-width="5"/><rect x="56" y="46" width="38" height="8" fill="${s.g}"/><rect y="78" width="160" height="12" fill="${s.g}"/>`,
+   `<rect x="24" y="16" width="112" height="62" rx="4" fill="#000" stroke="#2f7bff"/><rect x="34" y="28" width="40" height="5" fill="#00e676"/><rect x="40" y="38" width="64" height="5" fill="#00e5ff"/><rect x="40" y="48" width="50" height="5" fill="#8cffd2"/><rect x="34" y="58" width="28" height="5" fill="#2f7bff"/>`][i]+`</svg>`;
+ d.innerHTML=`<div class="scenes">${S.map((s,i)=>`<button class="scene" aria-pressed="${i===0}" data-i="${i}">${pic(s,i)}<span>${esc(s.n)}</span></button>`).join('')}</div>
+ <div class="tray"><button class="b" id="mGo">Analyser et composer</button><button class="b o" id="mStop" disabled>Arrêter la musique</button></div>
+ <ol class="steps" id="mSt"><li>Envoi de la vidéo</li><li>Gemini regarde la vidéo</li><li>Prompt musical en JSON</li><li>Génération du morceau</li></ol>
+ <div class="box"><pre class="json" id="mJ" aria-live="polite">{ }</pre><div class="eq" id="mEq" aria-hidden="true">${'<i></i>'.repeat(28)}</div></div>
+ <p class="note">Démo simulée : la vraie app appelle Gemini puis une API de génération (Suno). Ici, une boucle synthétisée par le navigateur suit le tempo et la tonalité trouvés.</p>`;
+ let cur=0,loop=null;const sb=$$('.scene',d);sb.forEach(b=>b.onclick=()=>{cur=+b.dataset.i;sb.forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ const st=$$('#mSt li',d),eq=$$('#mEq i',d),J=$('#mJ',d),go=$('#mGo',d),stop=$('#mStop',d);
+ function halt(){clearInterval(loop);loop=null;eq.forEach(e=>e.style.height='6%');stop.disabled=true}
+ stop.onclick=halt;stops.push(halt);
+ go.onclick=()=>{halt();actx();go.disabled=true;const s=S[cur];st.forEach(x=>x.className='');J.textContent='{ }';
+  const step=i=>{if(i>0)st[i-1].className='done';if(i===st.length){playLoop(s);go.disabled=false;return}st[i].className='run';if(i===3)J.textContent=JSON.stringify(s.m,null,2);setTimeout(()=>step(i+1),calm?50:650)};step(0)};
+ function playLoop(s){stop.disabled=false;let n=0;const beat=60/s.bpm/2*1000,pat=[0,2,4,2,5,4,2,1];
+  loop=setInterval(()=>{tone(s.sc[pat[n%8]],0,beat/1000*1.8,s.w,s.w==='square'?.04:.09);if(n%4===0)tone(s.sc[0]/2,0,.5,'sine',.14);
+   eq.forEach((e,i)=>e.style.height=(10+Math.abs(Math.sin(n*.7+i*.5))*85*Math.random())+'%');if(++n>64)halt()},beat)}
+ return 'Essayer : composer pour une vidéo'},
+livesaga(d){
+ const K=[
+  {n:'Tempête',sky:['#06141a','#1d4f8f'],sun:'#8fb8ff',hill:'#040d12',txt:"Le ciel se déchire, la mer se lève contre le navire.",f:[110,130.8,164.8]},
+  {n:'Rencontre',sky:['#00bfa5','#d8fff2'],sun:'#ffffff',hill:'#0b4a45',txt:"Une silhouette apparaît au sommet de la dune.",f:[261.6,329.6,392]},
+  {n:'Trahison',sky:['#02080b','#0d3a44'],sun:'#00e5ff',hill:'#010506',txt:"Le compagnon de route détourne le regard. Le pacte est rompu.",f:[233.1,277.2,349.2]},
+  {n:'Victoire',sky:['#2f7bff','#8cffd2'],sun:'#f4fffb',hill:'#0a2f6e',txt:"La cité s'illumine, le chœur reprend le thème principal.",f:[293.7,370,440]}];
+ const steps=['Voix (Whisper)','Récit (Gemini)','Image (SDXL)','Vidéo (Wan 2.2)','Musique','Écran (ActionCable)'];
+ d.innerHTML=`<div class="stage"><svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop id="s1" offset="0" stop-color="#020507"/><stop id="s2" offset="1" stop-color="#0c1f28"/></linearGradient></defs>
+ <rect width="320" height="160" fill="url(#sk)"/><circle id="sun" cx="230" cy="70" r="22" fill="#1b3944"/><path id="h1" d="M0 160 L0 110 Q60 80 120 108 T240 100 T320 96 V160Z" fill="#071218" opacity=".8"/><path d="M0 160 L0 130 Q80 110 160 128 T320 120 V160Z" fill="#010304"/></svg>
+ <div class="ov" id="sOv" aria-live="polite">En attente d'une péripétie…</div></div>
+ <div class="pipe" id="sP">${steps.map(s=>`<span>${s}</span>`).join('')}</div>
+ <div class="mini">${K.map((k,i)=>`<button data-i="${i}">${k.n}</button>`).join('')}</div>
+ <p class="note">Chaque pad déclenche une péripétie, et la scène suivante part de la dernière image de la précédente. Démo simulée : sur scène, chaque étape appelle un modèle hébergé, et le plan arrive en vidéo.</p>`;
+ const pp=$$('#sP span',d),ov=$('#sOv',d);let busy=false;
+ $$('.mini button',d).forEach(b=>b.onclick=()=>{if(busy)return;busy=true;const k=K[+b.dataset.i];$$('.mini button',d).forEach(x=>x.classList.toggle('on',x===b));
+  k.f.forEach((f,i)=>tone(f,i*.12,1.2,'sawtooth',.035));pp.forEach(x=>x.classList.remove('on'));let i=0;ov.textContent='Péripétie : '+k.n;
+  const t=setInterval(()=>{if(i<pp.length){pp[i++].classList.add('on');return}clearInterval(t);
+   $('#s1',d).setAttribute('stop-color',k.sky[0]);$('#s2',d).setAttribute('stop-color',k.sky[1]);$('#sun',d).setAttribute('fill',k.sun);$('#h1',d).setAttribute('fill',k.hill);ov.textContent=k.txt;busy=false},calm?20:240)});
+ return 'Essayer : diriger la saga'},
+neutra(d){
+ const S=[['Libération',-.8],['Mediapart',-.8],['Le Monde',-.3],['Franceinfo',0],['TF1 Info',.1],['BFMTV',.2],['Le Figaro',.6],['Europe 1',.7],['Valeurs Actuelles',.9]];
+ const on=new Set([0,2,3,5,6,8]);
+ d.innerHTML=`<p style="font-weight:500;margin-bottom:12px">« Budget 2027 : le texte adopté en première lecture »</p>
+ <div class="tray">${S.map((s,i)=>`<button class="b o" aria-pressed="${on.has(i)}" data-i="${i}">${esc(s[0])}</button>`).join('')}</div>
+ <div class="box"><div style="display:flex;align-items:baseline;gap:10px"><span class="big" id="nN">0</span><span class="s">sources regroupées sur ce sujet</span></div>
+ <div class="bias" id="nB"><div class="L"></div><div class="C"></div><div class="R"></div></div><div class="cur"><i id="nC"></i></div><div class="legend"><span>Gauche</span><span id="nAvg"></span><span>Droite</span></div></div>
+ <p class="note">Sujet d'exemple. Cochez ou décochez les médias qui le couvrent. Scores de biais repris du code de Neutra, calcul identique à celui du front (seuils à ±0,1).</p>`;
+ const B=$$('#nB div',d);
+ function upd(){const a=[...on].map(i=>S[i][1]),n=a.length;$('#nN',d).textContent=n;
+  if(!n){B[0].style.flexBasis='0%';B[1].style.flexBasis='100%';B[2].style.flexBasis='0%';B.forEach(b=>b.textContent='');$('#nC',d).style.left='50%';$('#nAvg',d).textContent='Aucune source';return}
+  const L=a.filter(x=>x<-.1).length,R=a.filter(x=>x>.1).length,avg=a.reduce((s,x)=>s+x,0)/n;
+  [[L,'G'],[n-L-R,'C'],[R,'D']].forEach(([v,l],i)=>{const p=v/n*100;B[i].style.flexBasis=p+'%';B[i].textContent=p>=14?`${l} ${Math.round(p)} %`:''});
+  $('#nC',d).style.left=((avg+1)/2*100)+'%';$('#nAvg',d).textContent='Biais moyen '+avg.toFixed(2).replace('.',',')}
+ $$('.tray .b',d).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;on.has(i)?on.delete(i):on.add(i);b.setAttribute('aria-pressed',on.has(i));upd();tone(300+S[i][1]*200,0,.15,'sine',.05)});upd();
+ return 'Essayer : un sujet, plusieurs bords'}
+};
+
+/* ---------- views ---------- */
+const home=$('#home'),view=$('#view');let homeY=0;
+function project(p){const nx=P[(P.indexOf(p)+1)%P.length];
+ view.style.setProperty('--c',`var(--${p.id})`);
+ view.innerHTML=`<a class="back" href="#projets">← Tous les projets</a>
+ <div class="lab"><span class="s">${esc(p.n)}</span><span class="s">${esc(p.m)}</span></div>${art(p,'div','aria-hidden="true"')}
+ <h1 class="st">${p.st.map(l=>`<span>${esc(l)}</span>`).join('')}</h1>
+ <dl class="meta">${p.meta.map(m=>`<div><dt>${m[0]}</dt><dd>${esc(m[1])}</dd></div>`).join('')}</dl>
+ <div class="cs">${[['Le problème',p.pb],["L'approche",p.ap],['Le défi',p.ch],['Le résultat',p.rs]].map(b=>`<div><h2>${b[0]}</h2><p>${esc(b[1])}</p></div>`).join('')}</div>
+ <div class="lab"><h2 id="dT"></h2></div><section class="demo" aria-labelledby="dT"></section>
+ <div class="built"><div class="s" style="margin-bottom:4px">Construit avec</div><p>${esc(p.sk)}</p><p class="s" style="margin-top:8px">Dépôt privé, accès sur demande.</p></div>
+ <div class="lab"><span class="s">Projet suivant</span><span class="s">${esc(nx.n)}</span></div>${art(nx,'a',`href="#${nx.id}" aria-label="Projet suivant : ${esc(nx.n)}"`)}`;
+ $('#dT',view).textContent=DEMO[p.id]($('.demo',view))}
+function route(){const h=location.hash.slice(1),p=byId(h);stops.forEach(f=>f());stops=[];
+ if(p){if(!home.hidden)homeY=scrollY;home.hidden=true;view.hidden=false;project(p);scrollTo({top:0,behavior:'instant'});document.title=p.n+', Rayan Anser'}
+ else{const back=home.hidden;home.hidden=false;view.hidden=true;view.innerHTML='';document.title='Rayan Anser, projets';
+  const t=h&&h!=='projets'&&document.getElementById(h);
+  if(t)t.scrollIntoView({block:'start'});else if(h==='projets'){if(back)scrollTo({top:homeY,behavior:'instant'});else $('#projets').scrollIntoView()}else if(back)scrollTo({top:0,behavior:'instant'})}
+ onScroll()}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
