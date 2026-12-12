@@ -499,6 +499,17 @@ header nav a.cta:hover{color:#fff;background:var(--radar)}
 .foot nav{display:flex;align-items:center;gap:8px 28px;flex-wrap:wrap}
 .foot nav a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;color:var(--ink)}
 .foot nav .s{margin:0}
+/* v26 : retours du 12/12 après-midi */
+.panel .c,.rail .dot i{background:var(--g,var(--c))}
+[style*="--c:var(--melio)"],[style*="--c: var(--melio)"]{--g:linear-gradient(120deg,#89d6e8 8%,#ffc1a9 62%,#ff9f6b)}
+[style*="--c:var(--radar)"],[style*="--c: var(--radar)"]{--g:radial-gradient(circle at 50% 50%,#cbf902 0 66%,#111 66.5% 100%)}
+[style*="--c:var(--livesaga)"],[style*="--c: var(--livesaga)"]{--g:radial-gradient(circle at 34% 30%,#ffc65a 0,#fd1015 42%,#0e0000 100%)}
+[style*="--c:var(--neutra)"],[style*="--c: var(--neutra)"]{--g:linear-gradient(90deg,#3b82f6,#a855f7 50%,#ef4444)}
+.skl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;list-style:none;padding:0}
+.skl li{font-size:13px;line-height:1.2;padding:5px 10px;border:1px solid #cfcfcf;border-radius:99px;color:#333}
+.ei{width:15px;height:15px;margin-right:7px;vertical-align:-1px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.kpi b{white-space:nowrap}
+@media(max-width:640px){.sw-l{top:8px;padding:4px 10px;min-height:26px;font-size:11px}.sw-l.a{left:8px}.sw-l.b{right:8px}.eq{height:18px;margin-top:8px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;translate:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -510,7 +521,6 @@ header nav a.cta:hover{color:#fff;background:var(--radar)}
     <a href="#experiences">Expériences</a>
     <a href="#projets">Projets</a>
     <a href="#contact">Contact</a>
-    <a class="cta" href="mailto:rayan.anser.ray@gmail.com">Me contacter</a>
   </nav>
 </header>
 <div class="ruler" aria-hidden="true"><i id="rI"></i></div>
@@ -528,7 +538,7 @@ header nav a.cta:hover{color:#fff;background:var(--radar)}
       <div class="col colP"><p class="how" id="how">Mes projets, chacun avec sa démo</p>
       <ul class="leg" id="leg" aria-labelledby="how"></ul></div>
     </div>
-    <div class="why"><p class="why-q"><em>Écouter, proposer, rebondir.</em></p><p class="why-t">Je fais de la musique et de l'improvisation, et je construis mes produits de la même façon. D'où ce Launchpad : les blocs blancs racontent mon parcours, les blocs de couleur ouvrent mes projets.</p></div>
+    <div class="why"><p class="why-q"><em>Écouter, proposer, rebondir.</em></p><p class="why-t">Je fais de la musique et de l'improvisation. D'où ce Launchpad : les blocs blancs racontent mon parcours, les blocs de couleur ouvrent mes projets. Ensemble, ils reflètent ma personnalité.</p></div>
   </section>
 
   <div class="mq" aria-hidden="true"><div><span>Produit</span><span>IA générative</span><span>Conseil</span><span>Musique</span><span>Improvisation</span><span>Produit</span><span>IA générative</span><span>Conseil</span><span>Musique</span><span>Improvisation</span></div></div>
@@ -537,23 +547,23 @@ header nav a.cta:hover{color:#fff;background:var(--radar)}
     <div class="lab"><h2 id="hXp">Expériences</h2><span class="s">2020 à aujourd'hui</span></div>
     <article class="x" id="x-converteo">
       <div class="xh"><h3>Converteo</h3><p class="xr">Consultant Data x IA<span class="s">Depuis 2026 · cabinet de conseil en data et IA · secteur bancaire, client anonymisé</span></p></div>
-      <p class="xd">J'interviens au sein de la practice Data x IA, à la croisée du produit, de l'IA et du terrain : cadrer le besoin, prototyper vite, puis construire ce qui sera réellement utilisé.</p>
-      <ul class="tags"><li><b>IA générative appliquée</b><span class="s">LLM, RAG, agents</span></li><li><b>Pipelines IA</b><span class="s">De la donnée brute au résultat en production</span></li><li><b>Product management technique</b><span class="s">Du besoin métier à la spécification</span></li></ul>
+      <p class="xd">J'interviens au sein de la practice Data x IA, à la croisée du produit, de l'IA et du terrain : cadrer le besoin, prototyper vite, puis construire ce qui sera réellement utilisé et, surtout, le mettre en production.</p>
+      <ul class="tags"><li><b>IA générative appliquée</b><ul class="skl"><li>LLM (Claude, Gemini, GPT)</li><li>Prompt engineering</li><li>Agents et outils</li><li>RAG</li><li>Embeddings et clustering</li><li>Voix temps réel</li><li>Transcription</li><li>Génération de musique, d'image et de vidéo</li></ul></li><li><b>Pipelines IA</b><span class="s">De la donnée brute au résultat en production</span></li><li><b>Product management technique</b><span class="s">Du besoin métier à la mise en production</span></li></ul>
     </article>
     <article class="x" id="x-xmelio" style="--c:var(--melio)">
-      <div class="xh"><h3>Melio</h3><p class="xr">Fondateur et Product Manager<span class="s">Paris · 2023 à 2025 · SaaS B2B</span></p></div>
-      <p class="xd">Une plateforme qui analyse une vidéo et compose sa musique sur mesure. J'ai porté la vision produit, mené la recherche utilisateur et conçu avec l'équipe technique toute la chaîne IA, de l'analyse des scènes à la génération audio.</p>
-      <ul class="kpi"><li><b>700</b><span>utilisateurs</span></li><li><b>50</b><span>entretiens utilisateurs pour valider la proposition de valeur</span></li><li><b>65 %</b><span>de rétention d'un mois sur l'autre</span></li><li><b>−40 %</b><span>de temps d'analyse par vidéo, de 120 à 72 secondes</span></li></ul>
+      <div class="xh"><h3>Melio</h3><p class="xr">Fondateur et CTPO<span class="s">Paris · 2023 à 2025 · SaaS B2B</span></p></div>
+      <p class="xd">Une plateforme qui analyse une vidéo et compose sa musique sur mesure. J'ai porté la vision produit, mené la recherche utilisateur, puis conçu et développé toute la chaîne IA, de l'analyse des scènes à la génération audio.</p>
+      <ul class="kpi"><li><b>700</b><span>utilisateurs</span></li><li><b>10 000</b><span>musiques générées</span></li></ul>
     </article>
     <article class="x" id="x-jellysmack" style="--c:var(--radar)">
       <div class="xh"><h3>Jellysmack</h3><p class="xr">Head of Production, formats courts<span class="s">Levallois-Perret · 2020 à 2022 · poste en anglais</span></p></div>
       <p class="xd">Un groupe de médias sociaux à 10 milliards de vues par mois. J'ai dirigé la production de formats courts pour TikTok, YouTube Shorts et Instagram Reels, et construit les outils internes de suivi des performances avec les data analysts.</p>
-      <ul class="kpi"><li><b>100 M</b><span>de vues sur les contenus gérés</span></li><li><b>8</b><span>monteurs vidéo encadrés, en méthode agile</span></li><li><b>−30 %</b><span>de cycles de révision grâce à la relecture entre pairs</span></li><li><b>3</b><span>plateformes suivies : CTR, durée de visionnage, engagement</span></li></ul>
+      <ul class="kpi"><li><b>1 milliard</b><span>de vues générées sur mes vidéos, et plus</span></li></ul>
     </article>
     <div class="x edu">
-      <p><b>Le Wagon</b><span class="s">Développement web · Paris · 2022 à 2023</span></p>
-      <p><b>Kedge Business School</b><span class="s">Master Grande École, marketing · 2015 à 2019</span></p>
-      <p><b>Anglais courant</b><span class="s">TOEIC 990 sur 990 · espagnol intermédiaire</span></p>
+      <p><b><svg class="ei" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>Le Wagon</b><span class="s">Développement web · Paris · 2022 à 2023</span></p>
+      <p><b><svg class="ei" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 6.5 8 3.5l6.5 3L8 9.5z"/><path d="M4.5 8.2v2.6c1 .9 2.2 1.3 3.5 1.3s2.5-.4 3.5-1.3V8.2"/></svg>Kedge Business School</b><span class="s">Master Grande École, marketing · 2015 à 2019</span></p>
+      <p><b><svg class="ei" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2c2 2 2 10 0 12M8 2c-2 2-2 10 0 12"/></svg>Anglais courant</b><span class="s">TOEIC 990 sur 990 · espagnol intermédiaire</span></p>
     </div>
   </section>
 
@@ -572,22 +582,22 @@ header nav a.cta:hover{color:#fff;background:var(--radar)}
 {
 const P=[
 {id:'radar',how:["Mes messages et mes rendez-vous arrivent dans Radar.","Un premier modèle écarte spams et publicités.","Radar résume chaque message et rédige un brouillon de réponse.","Je relis, je valide : rien ne part sans moi."],n:'Radar',k:'Assistant personnel',ox:-3.9,cx:45.8,f:[261.6,329.6,392,523.3],m:'2026 · En production',
- d:"Assistant qui prépare mes réponses, avec Michel, son compagnon vocal, sur ordinateur, bureau et téléphone.",
+ d:"Assistant qui prépare mes réponses, avec Michel, son compagnon vocal, sur le web, le bureau et le téléphone.",
  st:['Radar prépare mes réponses.','Je valide.','Rien ne part sans moi.'],
- meta:[["Rôle", "Conception et développement, seul, avec Claude Code en binôme"], ["Période", "Novembre à décembre 2026"], ["Statut", "En ligne"]],
+ meta:[["Rôle", "Conception et développement"], ["Période", "Novembre à décembre 2026"]],
  pb:"Messages LinkedIn, pistes de missions, démarches : tout s'accumule, les réponses tardent et les relances se perdent.",
  ap:"Radar lit ce qui arrive, écarte le bruit et prépare une réponse pour chaque message qui compte. Il ne me reste qu'à relire et valider. Michel, son compagnon vocal, me fait le point à voix haute, où que je sois.",
  ch:"Faire confiance à une IA sans lui laisser les clés. Radar écrit, mais n'envoie jamais à ma place : chaque message demande deux validations de ma part, avec un plafond de cinq envois par jour.",
- rs:"Un assistant en ligne, disponible sur ordinateur, sur le bureau et au téléphone, qui m'envoie aussi un résumé chaque jour.",
- sk:"Python, FastAPI, SQLite, API Claude (Haiku et Sonnet), OpenAI Realtime, MediaPipe, Playwright, Tauri et Rust, Railway"},
+ rs:"Un assistant en ligne, disponible sur le web, sur le bureau et au téléphone, qui m'envoie aussi un résumé chaque jour.",
+ sk:"Python, FastAPI, SQLite, API Claude (Haiku et Sonnet), OpenAI Realtime, Hermes, MediaPipe, Playwright, Tauri et Rust, Railway"},
 {id:'melio',how:["Je dépose une vidéo.","Gemini la regarde : ambiance, tempo, instruments.","Il en tire un prompt musical.","Le morceau est généré, prêt à télécharger."],n:'Melio',k:'Musique générée pour la vidéo',ox:-3.6,cx:41.7,f:[349.2,440,523.3,698.5],m:'2023–2025 · Produit',
  d:"Une musique originale générée pour chaque vidéo.",
  st:['Melio regarde la vidéo,','en déduit l\'ambiance','et compose la bande-son.'],
- meta:[["Rôle", "Fondateur et Product Manager, dans une équipe de 5"], ["Période", "2023 à 2025"], ["Statut", "Produit commercialisé par abonnement"]],
+ meta:[["Rôle", "Fondateur et CTPO : produit et développement"], ["Période", "2023 à 2025"]],
  pb:"Trouver une musique libre de droits qui colle vraiment à une vidéo prend des heures, et le résultat est rarement sur mesure.",
  ap:"On dépose sa vidéo. Melio la regarde comme le ferait un monteur : ambiance, rythme, émotions. Il compose ensuite une musique originale qui lui correspond, prête à télécharger, et suggère des titres existants pour s'inspirer.",
  ch:"Rester fiable quand la technologie bouge vite. Les services de génération musicale changent sans prévenir : Melio peut passer de l'un à l'autre sans que l'utilisateur s'en aperçoive.",
- rs:"Un produit commercialisé par abonnement : 700 utilisateurs, 65 % de rétention d'un mois sur l'autre et un temps d'analyse réduit de 40 %.",
+ rs:"Un produit commercialisé par abonnement : 700 utilisateurs et 10 000 musiques générées.",
  sk:"Ruby on Rails 7, PostgreSQL, Sidekiq et Redis, Gemini, Suno, API Spotify, Stripe, Cloudinary, Webflow"},
 {id:'livesaga',how:["Le public choisit une péripétie, je la lance au Launchpad.","Whisper transcrit la voix, Gemini écrit le plan suivant.","L'image, la vidéo et la musique sont générées.","Le nouveau plan s'affiche sur l'écran de scène."],n:'LiveSaga',k:'Performance live',ox:-84.7,cx:8.3,f:[220,277.2,329.6,440],m:'2025 · Prototype de scène',
  d:"Une saga musicale et visuelle dirigée en direct au Launchpad.",
@@ -659,27 +669,6 @@ addEventListener('scroll',onScroll,{passive:true});
 
 /* ---------- demos ---------- */
 const DEMO={
-radar(d){
- const M=[
-  {w:'Claire, recrutement tech',pv:"Bonjour Rayan, j'ai une mission data à Lyon qui pourrait vous plaire…",k:1,dr:"Bonjour Claire,\n\nMerci pour votre message. La mission pourrait m'intéresser : pourriez-vous m'en dire plus sur le périmètre, la durée et le budget ?\nJe serais également curieux de connaître les modalités d'organisation du travail.\n\nBien à vous,\nRayan"},
-  {w:'Offre premium LinkedIn',pv:"Profitez de 2 mois offerts sur Premium Career…",k:0},
-  {w:'Thomas, ESN',pv:"Suite à notre échange, on peut caler un point la semaine prochaine ?",k:1,dr:"Bonjour Thomas,\n\nMerci pour votre relance. Je serais ravi d'en reparler : pourriez-vous me proposer quelques créneaux ? Je vous confirmerai celui qui me convient.\n\nBonne journée,\nRayan"},
-  {w:'Webinaire growth hacking',pv:"Dernières places pour notre masterclass gratuite !",k:0}];
- d.innerHTML=`<ul class="inbox">${M.map(m=>`<li><span class="who">${esc(m.w)}</span><span class="pv">${esc(m.pv)}</span><span class="tag">À trier</span></li>`).join('')}</ul>
- <div class="tray" style="margin-top:16px"><button class="b" id="rGo">Analyser les 4 messages</button></div><div id="rOut" aria-live="polite"></div>
- <p class="note">Messages d'exemple. Radar écarte le bruit, prépare des brouillons, puis attend deux validations.</p>`;
- const li=$$('.inbox li',d),out=$('#rOut',d);let sent=0;
- $('#rGo',d).onclick=e=>{e.target.disabled=true;M.forEach((m,i)=>setTimeout(()=>{const t=$('.tag',li[i]);
-  if(!m.k){li[i].classList.add('off');t.textContent='Écarté';tone(180,0,.15,'sine',.06)}
-  else{t.textContent='';const b=document.createElement('button');b.textContent='Brouillon prêt';b.onclick=()=>show(i);t.append(b);tone(660,0,.2,'sine',.06)}
-  if(i===M.length-1)show(0)},calm?0:420*(i+1)))};
- function show(i){li.forEach((x,j)=>x.classList.toggle('pick',j===i));
-  out.innerHTML=`<div class="box"><div class="draft"></div></div><ul class="checks"><li>Conditionnel, 5 phrases au plus</li><li>Aucun créneau proposé sans accord</li><li>Ni « remote » ni « télétravail »</li></ul><div class="tray"><button class="b" id="rV">Valider et envoyer</button><span class="s" style="margin-left:auto">Envois du jour : ${sent} sur 5</span></div>`;
-  $('.draft',out).textContent=M[i].dr;
-  $('#rV',out).onclick=()=>{$('.tray',out).innerHTML=`<span class="s">Le texte est figé tel que vous l'avez lu. Confirmer ?</span><button class="b" id="rC">Confirmer l'envoi</button><button class="b o" id="rX">Annuler</button>`;
-   $('#rC',out).onclick=()=>{sent++;$('.tray',out).innerHTML=`<span class="s">Placé dans la file d'envoi. Envois du jour : ${sent} sur 5. Il partira au prochain passage.</span>`;tone(523,0,.2);tone(784,.12,.3)};
-   $('#rX',out).onclick=()=>show(i)}}
- return 'Essayer : trier une boîte de réception'},
 melio(d){
  const V=[['Mode','épurée, dansante'],['Basket','urbaine, tendue'],['Fitness','percutante, publicitaire']];
  d.innerHTML=`<p class="sw-lead">Glissez la barre vers la droite pour faire entrer la musique. <b>Mettez le son, c'est là que tout se joue.</b></p>
@@ -740,31 +729,6 @@ neutra(d){
  return 'Essayer : un sujet, plusieurs bords'}
 };
 
-function MICHEL(d){
- const S=[
-  {n:'Ordinateur',f:"La page complète dans le navigateur. Michel s'ouvre en panneau à côté de ce que je fais, à la voix ou au clic."},
-  {n:'Bureau',f:"Une petite orbe Windows (coque Tauri), toujours au-dessus des fenêtres et déplaçable. Le mot « Michel » ou Ctrl+Alt+M la réveille, et elle peut confier une tâche à l'agent du PC."},
-  {n:'Borne',f:"Un téléphone posé sur le bureau : plein écran, à l'écoute en continu. Les actions sur l'ordinateur et les sujets sensibles y sont refusés."}];
- const Q=[
-  ["Qu'est-ce que j'ai à faire cette semaine ?",()=>"Trois points : répondre à Claire, relancer Thomas, et ton rendez-vous de jeudi."],
-  ["Ajoute un rendez-vous vendredi à 10 h.",()=>"C'est noté : vendredi, 10 h."],
-  ["Ouvre le Bloc-notes.",s=>s===2?"Pas depuis la borne : ça, c'est sur l'ordinateur.":s===1?"Ouvert.":"Je passe l'ordre à l'agent du PC."],
-  ["Envoie ce message.",()=>"Je n'envoie jamais rien. Le brouillon t'attend : c'est toi qui valides."]];
- let s=0,q=-1,add=false;
- d.innerHTML=`<div class="tray" role="group" aria-label="Appareil">${S.map((x,i)=>`<button class="b o" data-s="${i}" aria-pressed="${i===0}">${x.n}</button>`).join('')}</div>
- <div class="mx-stage" id="mxS" aria-live="polite"></div><p class="mx-fact" id="mxF"></p>
- <p class="s" style="margin:18px 0 8px">Dites quelque chose à Michel :</p><div class="tray">${Q.map((x,i)=>`<button class="b o" data-q="${i}">« ${esc(x[0])} »</button>`).join('')}</div>
- <p class="note">Démo simulée avec des réponses d'exemple. Le vrai Michel parle en temps réel et garde la même mémoire sur les trois appareils. Il ne peut rien envoyer à ma place.</p>`;
- const st=$('#mxS',d);
- function draw(go){
-  const talk=`<div class="mx-talk"><span class="mx-orb${go?' go':''}"></span>${q<0?`<p class="mx-st">${s===2?'À l\'écoute · dites « Michel »':'Michel est prêt'}</p>`:`<p class="mx-q">« ${esc(Q[q][0])} »</p><p class="mx-a">${esc(Q[q][1](s))}</p>`}</div>`;
-  st.innerHTML=s===0?`<div class="mx-win"><div class="mx-bar"><i></i><i></i><i></i><span>Radar · Accueil</span></div><div class="mx-body"><ul class="mx-todo"><li class="h">À faire</li><li>Répondre à Claire</li><li>Relancer Thomas</li><li>Rendez-vous jeudi, 14 h</li>${add?'<li class="new">Rendez-vous vendredi, 10 h</li>':''}</ul>${talk}</div></div>`
-   :s===1?`<div class="mx-desk">${talk}</div>`:`<div class="mx-phone">${talk}</div>`;
-  $('#mxF',d).textContent=S[s].f}
- $$('[data-s]',d).forEach(b=>b.onclick=()=>{s=+b.dataset.s;$$('[data-s]',d).forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
- $$('[data-q]',d).forEach(b=>b.onclick=()=>{q=+b.dataset.q;if(q===1)add=true;draw(1);tone(392,0,.18,'sine',.06);tone(523.3,.14,.3,'sine',.06)});
- draw()}
-
 /* side nav */
 const side=$('#side');let spy=null;
 function sideNav(){if(spy)spy.disconnect();const cur=(P.find(p=>'#'+p.id===location.hash)||{}).id;
@@ -792,14 +756,14 @@ function project(p){const nx=P[(P.indexOf(p)+1)%P.length];
  <div class="lab"><span class="s">${esc(p.n)}</span><span class="s">${esc(p.m)}</span></div>${art(p,'div','aria-hidden="true"').replace('class="panel"','class="panel ph"')}
  <div class="intro"><h1 class="st" id="v-top">${p.st.map(l=>`<span>${esc(l)}</span>`).join('')}</h1>
  <ol class="cs" id="v-cs">${[['Le problème',p.pb],["La solution",p.ap]].map((b,i)=>`<li><h2>${b[0]}</h2><p>${esc(b[1])}</p></li>`).join('')}</ol></div>
- ${p.id==='radar'?'<div class="try" id="v-shots"><p class="s">Ce que fait Radar</p><h2>Il prépare, je valide</h2></div><div class="feat"><ol class="feat-l"><li><button type="button" data-f="0" data-src="assets/radar-travail.jpg" data-alt="Radar, page Travail : messages résumés avec un statut pour chacun" data-p="0" aria-pressed="true"><span class="n">01</span><b>Il trie mes messages</b><span class="d">Chaque conversation arrive résumée, avec un verdict et un brouillon de réponse. Rien ne part sans ma validation.</span></button></li><li><button type="button" data-f="1" data-src="assets/radar-semaine.jpg" data-alt="Radar : la semaine en trois lignes Santé, Perso, Pro" data-p="0" aria-pressed="false"><span class="n">02</span><b>Il tient ma semaine</b><span class="d">Rendez-vous santé, perso et pro sur sept jours, et la liste de ce qui attend une réponse.</span></button></li><li><button type="button" data-f="2" data-src="assets/radar-accueil.jpg" data-alt="Radar, accueil : raccourcis, résumé du jour et carte blanche" data-p="0" aria-pressed="false"><span class="n">03</span><b>Il range ce que je lui donne</b><span class="d">Je colle une confirmation ou j\'écris « dentiste jeudi 15 h » : il comprend, classe et range.</span></button></li><li><button type="button" data-f="3" data-src="assets/radar-mobile.jpg" data-alt="Radar sur téléphone" data-p="1" aria-pressed="false"><span class="n">04</span><b>Il me suit sur le téléphone</b><span class="d">La même application, pensée pour le pouce.</span></button></li><li><button type="button" data-f="4" data-src="assets/radar-borne.jpg" data-alt="Radar en mode borne : une grande orbe" data-p="1" aria-pressed="false"><span class="n">05</span><b>Il m\'écoute : Michel</b><span class="d">Le téléphone posé devient une borne. Une orbe, la voix, et Michel répond.</span></button></li></ol><figure class="feat-v"><img id="featI" src="assets/radar-travail.jpg" alt="Radar, page Travail : messages résumés avec un statut pour chacun"><figcaption class="s">Vraie application, données d\'exemple</figcaption></figure></div><div class="try"><p class="s">Partout avec moi</p><h2 id="dT2">Michel, le compagnon vocal, sur trois appareils</h2></div><section class="demo" id="d2" aria-labelledby="dT2"></section>':''}<div class="try" id="v-demo"><p class="s">${p.id==='radar'?'À vous d\'essayer':'Démo interactive'}</p><h2 id="dT"></h2></div><section class="demo" aria-labelledby="dT"></section>
+ ${p.id==='radar'?'<div class="try" id="v-shots"><p class="s">Ce que fait Radar</p><h2>Il prépare, je valide</h2></div><div class="feat"><ol class="feat-l"><li><button type="button" data-f="1" data-src="assets/radar-semaine.jpg" data-alt="Radar : la semaine en trois lignes Santé, Perso, Pro" data-p="0" aria-pressed="true"><span class="n">01</span><b>Il tient ma semaine</b><span class="d">Rendez-vous santé, perso et pro sur sept jours, et la liste de ce qui attend une réponse.</span></button></li><li><button type="button" data-f="0" data-src="assets/radar-travail.jpg" data-alt="Radar, page Travail : messages résumés avec un statut pour chacun" data-p="0" aria-pressed="false"><span class="n">02</span><b>Il trie mes messages</b><span class="d">Chaque conversation arrive résumée, avec un verdict et un brouillon de réponse. Rien ne part sans ma validation.</span></button></li><li><button type="button" data-f="2" data-src="assets/radar-accueil.jpg" data-alt="Radar, accueil : raccourcis, résumé du jour et carte blanche" data-p="0" aria-pressed="false"><span class="n">03</span><b>Il range ce que je lui donne</b><span class="d">Je colle une confirmation ou j\'écris « dentiste jeudi 15 h » : il comprend, classe et range.</span></button></li><li><button type="button" data-f="3" data-src="assets/radar-mobile.jpg" data-alt="Radar sur téléphone" data-p="1" aria-pressed="false"><span class="n">04</span><b>Il me suit sur le téléphone</b><span class="d">La même application, pensée pour le pouce.</span></button></li><li><button type="button" data-f="4" data-src="assets/radar-michel-web.jpg" data-alt="Radar avec le panneau Michel ouvert à droite de la page" data-p="0" aria-pressed="false"><span class="n">05</span><b>Il m\'assiste avec Michel</b><span class="d">Michel, le compagnon vocal de Radar : je lui parle, il me fait le point, note et range pour moi.</span></button></li></ol><figure class="feat-v"><img id="featI" src="assets/radar-semaine.jpg" alt="Radar : la semaine en trois lignes Santé, Perso, Pro"><figcaption class="s">Vraie application, données d\'exemple</figcaption></figure></div><div class="try"><p class="s">Michel</p><h2>Le compagnon disponible partout</h2></div><div class="feat"><ol class="feat-l"><li><button type="button" data-src="assets/radar-michel-web.jpg" data-alt="Radar dans le navigateur, panneau Michel ouvert à droite" data-p="0" aria-pressed="true"><span class="n">01</span><b>Web</b><span class="d">Dans le navigateur, Michel s\'ouvre en panneau à côté de ce que je fais, à la voix ou au clic.</span></button></li><li><button type="button" data-src="assets/radar-michel-bureau.jpg" data-alt="Michel en fenêtre de bureau : onglets Parler, Notes, Réglages et suggestions de phrases" data-p="1" aria-pressed="false"><span class="n">02</span><b>Bureau</b><span class="d">Une petite fenêtre toujours au-dessus des autres. Je dis « Michel » et il répond, quoi que je sois en train de faire.</span></button></li><li><button type="button" data-src="assets/radar-borne.jpg" data-alt="Radar en mode borne : une grande orbe sur un téléphone" data-p="1" aria-pressed="false"><span class="n">03</span><b>Borne</b><span class="d">Un téléphone posé sur le bureau, à l\'écoute en continu. Une orbe, la voix, et Michel répond.</span></button></li></ol><figure class="feat-v"><img src="assets/radar-michel-web.jpg" loading="lazy" alt="Radar dans le navigateur, panneau Michel ouvert à droite"><figcaption class="s">Vraies captures de Michel, données d\'exemple</figcaption></figure></div>':'<div class="try" id="v-demo"><p class="s">Démo interactive</p><h2 id="dT"></h2></div><section class="demo" aria-labelledby="dT"></section>'}
 
  ${p.id==='melio'?'<div class="try" id="v-shots"><p class="s">L’interface</p><h2>Ce que voit l’utilisateur</h2></div><div class="feat"><ol class="feat-l"><li><button type="button" data-f="9" data-src="assets/melio-depot.jpg" data-alt="Melio : page d’accueil, Chaque image mérite sa mélodie, zone de dépôt du contenu et bouton Composer" data-p="0" aria-pressed="true"><span class="n">01</span><b>On dépose sa vidéo</b><span class="d">Une vidéo ou un storyboard, un clic sur Composer : c’est tout ce que l’utilisateur a à faire.</span></button></li><li><button type="button" data-f="0" data-src="assets/melio-analyse.jpg" data-alt="Melio : analyse d’une vidéo, contexte, couleurs, mouvement et émotions" data-p="0" aria-pressed="false"><span class="n">02</span><b>Il analyse la vidéo</b><span class="d">Contexte, couleurs, mouvement et émotions dominantes : ce que Gemini a vu dans les images.</span></button></li><li><button type="button" data-f="1" data-src="assets/melio-morceaux.jpg" data-alt="Melio : deux compositions créées pour la vidéo et le champ pour recomposer une piste" data-p="0" aria-pressed="false"><span class="n">03</span><b>Il compose deux morceaux</b><span class="d">Deux compositions originales à écouter et télécharger. Une phrase suffit pour en recomposer une.</span></button></li><li><button type="button" data-f="2" data-src="assets/melio-espace.jpg" data-alt="Melio : espace personnel avec les vidéos analysées" data-p="0" aria-pressed="false"><span class="n">04</span><b>Il garde tout</b><span class="d">Chaque vidéo analysée reste dans l’espace personnel, avec ses morceaux.</span></button></li></ol><figure class="feat-v"><img src="assets/melio-depot.jpg" loading="lazy" alt="Melio : page d’accueil, zone de dépôt du contenu et bouton Composer"><figcaption class="s">Vraie interface de Melio, données d’exemple</figcaption></figure></div>':''}
  <ol class="cs cs2">${[['Le défi',p.ch],['Le résultat',p.rs]].map(b=>`<li><h2>${b[0]}</h2><p>${esc(b[1])}</p></li>`).join('')}</ol>
  <dl class="meta mt">${p.meta.map(m=>`<div><dt>${m[0]}</dt><dd>${esc(m[1])}</dd></div>`).join('')}</dl>
  <div class="built" id="v-built"><div class="s">Construit avec</div><ul class="chips">${p.sk.split(/[,.]\s*(?![^()]*\))/).filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="s" style="margin-top:8px">Dépôt privé, accès sur demande.</p></div>
  <a class="try nxt" href="#${nx.id}"><p class="s">Continuer</p><h2>Projet suivant : ${esc(nx.n)} <span aria-hidden="true">→</span></h2></a>${art(nx,'a',`href="#${nx.id}" aria-label="Projet suivant : ${esc(nx.n)}"`)}`;
- $('#dT',view).textContent=DEMO[p.id]($('.demo',view));if(p.id==='radar'){MICHEL($('#d2',view));}$$('.feat',view).forEach(F=>{const I=$('img',F),fb=$$('.feat-l button',F);fb.forEach(b=>b.onclick=()=>{fb.forEach(x=>x.setAttribute('aria-pressed',x===b));I.src=b.dataset.src;I.alt=b.dataset.alt;I.parentNode.classList.toggle('pt',b.dataset.p==='1')})});
+ if($('#dT',view))$('#dT',view).textContent=DEMO[p.id]($('.demo',view));$$('.feat',view).forEach(F=>{const I=$('img',F),fb=$$('.feat-l button',F);fb.forEach(b=>b.onclick=()=>{fb.forEach(x=>x.setAttribute('aria-pressed',x===b));I.src=b.dataset.src;I.alt=b.dataset.alt;I.parentNode.classList.toggle('pt',b.dataset.p==='1')})});
  reveal(view);
  sideNav([['#projets','← Projets'],['#','Le projet','','v-top']].concat(p.id==='radar'?[['#','Ce que ça fait','','v-shots'],['#','Michel','','d2']]:[],[['#','Démo','','v-demo']],[['#','Étude de cas','','v-cs0'],['#','Technos','','v-built']],P.filter(x=>x!==p).map(x=>['#'+x.id,x.n,'sub'])))}
 function route(){const h=location.hash.slice(1),p=byId(h);stops.forEach(f=>f());stops=[];
