@@ -439,7 +439,7 @@ header nav a.cta:hover{color:#fff;background:var(--radar)}
 /* v19 : couleurs propres à chaque projet */
 .pin .more:hover,header nav a.cta:hover{background:var(--ink);box-shadow:0 0 0 3px var(--radar)}
 .hint:before{background:var(--ink)}
-.rig:before{background:radial-gradient(circle at 22% 78%,var(--livesaga),transparent 46%),radial-gradient(circle at 80% 62%,var(--radar),transparent 46%),radial-gradient(circle at 30% 40%,var(--melio),transparent 46%),radial-gradient(circle at 75% 95%,var(--neutra),transparent 46%);opacity:.26}
+.rig:before{background:radial-gradient(circle at 22% 78%,var(--neutra),transparent 46%),radial-gradient(circle at 80% 62%,var(--radar),transparent 46%),radial-gradient(circle at 30% 40%,var(--melio),transparent 46%),radial-gradient(circle at 75% 95%,var(--livesaga),transparent 46%);opacity:.26}
 /* v20 : barre fine de navigation, un rond par projet */
 .rail{position:fixed;left:4px;top:50%;translate:0 -50%;z-index:9;display:none;flex-direction:column;align-items:center;gap:6px;padding:8px 0}
 .rail:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:#cfcfcf;z-index:-1}
@@ -569,7 +569,7 @@ header{background:none;pointer-events:none;padding:10px max(12px,2.4vw) 0}
 header nav{pointer-events:auto;min-height:0;width:fit-content;max-width:100%;margin:0 auto;padding:5px 5px 5px 16px!important;gap:18px;border-radius:99px;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 0 0 1px rgba(0,0,0,.09),0 10px 30px -14px rgba(6,20,26,.28)}
 header .me{display:flex;align-items:center;gap:9px;padding:0;margin:0;font-weight:500;white-space:nowrap}
 .mk{display:grid;grid-template-columns:7px 7px;gap:2px;rotate:-8deg;transition:rotate .3s}
-.mk i{width:7px;height:7px;border-radius:2px;background:var(--melio)}.mk i:nth-child(2){background:var(--radar)}.mk i:nth-child(3){background:var(--livesaga)}.mk i:nth-child(4){background:var(--neutra)}
+.mk i{width:7px;height:7px;border-radius:2px;background:var(--melio)}.mk i:nth-child(2){background:var(--radar)}.mk i:nth-child(3){background:var(--neutra)}.mk i:nth-child(4){background:var(--livesaga)}
 header .me:hover .mk{rotate:82deg}
 .nv{display:flex;gap:2px;padding:3px;border-radius:99px;background:rgba(0,0,0,.05)}
 header nav .nv a{padding:8px 14px;border-radius:99px;line-height:1;color:#444;transition:background .2s,color .2s;white-space:nowrap}
@@ -752,6 +752,7 @@ function tone(f,t=0,d=.5,type='triangle',v=.12){const a=actx();if(!a)return;cons
 /* panels */
 const art=(p,tag,attr)=>`<${tag} class="panel" ${attr} style="--c:var(--${p.id});--cx:${p.cx}cqw;--fs:${Math.min(28,150/p.n.length).toFixed(1)}cqw"><span class="c"></span><span class="w" aria-hidden="true">${esc(p.n)}</span></${tag}>`;
 P.unshift(P.splice(P.findIndex(p=>p.id==='melio'),1)[0]);
+P.push(P.splice(P.findIndex(p=>p.id==='livesaga'),1)[0]);
 $('#projets').innerHTML=P.map((p,k)=>`<section class="unit proj" id="p-${p.id}"><div class="lab"><h2>Projet 0${k+1} · ${esc(p.n)}</h2><span class="s">${esc(p.m)}</span></div><div class="pin"><p class="cap">${esc(p.d)}</p><a class="more" href="#${p.id}">Voir le projet <span aria-hidden="true">→</span></a></div>${art(p,'a',`href="#${p.id}" aria-label="${esc(p.n)} : ouvrir le projet"`)}</section>`).join('');
 
 /* the circle follows the pointer */
